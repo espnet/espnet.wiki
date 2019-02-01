@@ -1,6 +1,6 @@
-ESPnet fully follow the basic [Kaldi data structure](http://kaldi-asr.org/doc/data_prep.html) and we can easily port the Kaldi ASR recipe to the ESPnet one. Here, I'm using [aishell](https://github.com/kaldi-asr/kaldi/tree/master/egs/aishell) as an example for the porting.
+ESPnet fully follows the basic [Kaldi data structure](http://kaldi-asr.org/doc/data_prep.html) and we can easily port the Kaldi ASR recipe to the ESPnet one. Here, I'm using [aishell](https://github.com/kaldi-asr/kaldi/tree/master/egs/aishell) as an example for the porting.
 
-1. Make sure to check whether your Kaldi recipe is working.
+1. Make sure to check whether your Kaldi recipe is correctly working.
    ```
    $ cd <your_kaldi_directory>/egs/aishell/s5
    $ ./run.sh
@@ -65,7 +65,7 @@ ESPnet fully follow the basic [Kaldi data structure](http://kaldi-asr.org/doc/da
           local/download_and_untar.sh ${data} ${data_url} resource_aishell
       fi
       ```
-   - add the data preparation script
+   - modify the data preparation script
       ```
           local/hkust_data_prep.sh ${hkust1} ${hkust2}
           local/hkust_format_data.sh
