@@ -12,7 +12,7 @@ ESPnet fully follows the basic [Kaldi data structure](http://kaldi-asr.org/doc/d
    - whether the recipe includes a data download script or not
    - narrow band (8kHz) vs. wide band (16kHz).
    - whether the target language has a word boundary or not.
-   - whether we use external text data to create the RNNLM or not.
+   - whether we create an RNNLM or not.
    - check non-linguistic symbols (e.g., `<NOISE>`, which depends on the corpus)
 
    In the aishell example, we would start to modify the [HKUST recipe](https://github.com/espnet/espnet/blob/v.0.3.0/egs/hkust/asr1) by considering the above items.
