@@ -13,25 +13,6 @@ You can disable distributed mode and switch to threading based data parallel as 
 % python -m espnet2.bin.asr_train --ngpu 4 --multiprocessing_distributed false
 ```
 
-#### About init method
-There are two ways to initialize:
-
-- TCP initialization
-   ```bash
-   --dist_master_addr <rank0-host> --dist_master_port <any-free-port>
-   ```
-
-- Shared file system initialization
-   ```bash
-   --dist_init_method "file:///some/where"
-   ```
-   
-   This initialization might be failed if the previous file is existing. I recommend you to use random file name to avoid to reuse it. e.g. 
-    
-   ```bash
-   --dist_init_method "file://$(pwd)/.dist_init_$(openssl rand -base64 12)"
-   ```
-
 ### 2Nodes and 2GPUs for each node with multiprocessing distributed mode
 Note that multiprocessing distributed mode assumes same number of GPUs for each nodes.
 
@@ -51,6 +32,27 @@ Note that multiprocessing distributed mode assumes same number of GPUs for each 
     --dist_master_addr host1  \
     --dist_master_port <any-free-port>
 ```
+
+#### About init method
+There are two ways to initialize:
+
+- TCP initialization
+   ```bash
+   --dist_master_addr <rank0-host> --dist_master_port <any-free-port>
+   ```
+
+- Shared file system initialization
+   ```bash
+   --dist_init_method "file:///some/where"
+   ```
+   
+   This initialization might be failed if the previous file is existing. I recommend you to use random file name to avoid to reuse it. e.g. 
+    
+   ```bash
+   --dist_init_method "file://$(pwd)/.dist_init_$(openssl rand -base64 12)"
+   ```
+
+
 
 ### 2Nodes which have 2GPUs and 1GPUs respectively
 ```bash
