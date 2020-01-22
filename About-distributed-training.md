@@ -49,7 +49,7 @@ There are three ways to initialize:
 
 - Shared file system initialization
    ```bash
-   --dist_init_method "file:///some/where"
+   --dist_init_method "file:///nfs/some/where/filename"
    ```
    
    This initialization might be failed if the previous file is existing. I recommend you to use random file name to avoid to reuse it. e.g. 
