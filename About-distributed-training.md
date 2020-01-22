@@ -104,7 +104,7 @@ There are three ways to initialize:
     --dist_init_method "file://$(pwd)/.dist_init_$(openssl rand -base64 12)"
 ```
 
-#### 2Nodes and 2GPUs for each nodes using `MPI` with multiprocessing distributed
+### 2Nodes and 2GPUs for each nodes using `MPI` with multiprocessing distributed
 
 ```bash
  % mpirun -np 2 -host host1,host2 \
