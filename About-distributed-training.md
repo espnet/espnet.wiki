@@ -34,12 +34,18 @@ Note that multiprocessing distributed mode assumes same number of GPUs for each 
 ```
 
 #### About init method
-There are two ways to initialize:
+See: https://pytorch.org/docs/stable/distributed.html#tcp-initialization
+
+There are three ways to initialize:
 
 - TCP initialization
    ```bash
+   # These three are equivalent:
    --dist_master_addr <rank0-host> --dist_master_port <any-free-port>
+   --dist_init_method "tcp://<rank0-host>:<any-free-port>"
+   export MASTER_ADDR=<rank0-host> MASTER_PORT=<any-free-port>
    ```
+
 
 - Shared file system initialization
    ```bash
