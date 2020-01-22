@@ -36,7 +36,7 @@ Note that multiprocessing distributed mode assumes same number of GPUs for each 
 #### About init method
 See: https://pytorch.org/docs/stable/distributed.html#tcp-initialization
 
-There are three ways to initialize:
+There are two ways to initialize:
 
 - TCP initialization
    ```bash
