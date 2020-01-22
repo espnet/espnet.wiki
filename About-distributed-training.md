@@ -77,7 +77,7 @@ Note that multiprocessing distributed mode assumes same number of GPUs for each 
 
 ```bash
  % mpirun -np 2 -host host1,host2 \
-    python -m espnet2.bin.asr_train --ngpu 2 --multiprocessing_distributed true --dist_launcher mpi
+    python -m espnet2.bin.asr_train --ngpu 2 --multiprocessing_distributed true --dist_launcher mpi 
 ```
 
 ## `espnet2.bin.launch`
