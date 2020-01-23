@@ -141,15 +141,15 @@ See: https://docs.nvidia.com/deeplearning/sdk/nccl-developer-guide/docs/env.html
 - White list e.g.: `NCCL_SOCKET_IFNAME=eth,em`
   - It's enough to specify the prefix only. You don't need to  set it as `eth0`.
 - Black list e.g.: `^virbr,lo,docker`. 
-- If multiple NIC are found in your environment, the first NIC is selected. 
-  - You can check your NICs by `ifconfig` for example. https://www.cyberciti.biz/faq/linux-list-network-interfaces-names-command/
-  - Note that `lo` is the first nic normally, so `lo` must be filtered.
+- If multiple network interfaces are found in your environment, the first is selected. 
+  - You can check your environment by `ifconfig` for example. https://www.cyberciti.biz/faq/linux-list-network-interfaces-names-command/
+  - Note that `lo` is the first normally, so `lo` must be filtered.
 
 My recommended setting for not virtual environment
 -  `NCCL_SOCKET_IFNAME=en,eth,em,bond`
  -  Or, `NCCL_SOCKET_IFNAME=^lo,docker,virbr,vmnet,vboxnet,wl,ww,ppp`
 
-|The prefix of NIC|Note|
+|The prefix of network interface name|Note|
 |---|---|
 |lo|Loopback.|
 |eth|Ethernet. Classically used.|
