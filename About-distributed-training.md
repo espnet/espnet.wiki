@@ -117,7 +117,6 @@ There are two ways to initialize:
 (Not yet)
 
 ## Troubleshooting for NCCL with Ethernet case
-We need to record and update these information one by one.
 
 -  `NCCL WARN Connect to 192.168.1.51<51890> failed : No route to host`
    - Reason: Firewall?
@@ -154,10 +153,10 @@ My recommended setting for not virtual environment
 |lo|Loopback.|
 |eth|Ethernet. Classically used.|
 |em|Ethernet. Dell machine?|
-|en|Ethernet (recent naming syntax in linux. e.g CentOS7)|
+|en|Ethernet (Used in recent linux. e.g CentOS7)|
 |wlan|Wireless|
-|wl|Wireless lan (recent naming syntax in linux)|
-|ww|Wireless wan (recent naming syntax in linux)|
+|wl|Wireless lan (Used in recent linux)|
+|ww|Wireless wan (Used in recent linux)|
 |ib|IP over IB|
 |bond|Bonding of multiple ethernet |
 |virbr|Virtual bridge|
