@@ -46,7 +46,7 @@ My environment:
     ```bash
     sudo ./extras/install_openblas.sh
     ```
-    - ATLAS
+    - ATLAS (You need sudo privilege)
 
     ```bash
     # Ubuntu
