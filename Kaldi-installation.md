@@ -26,18 +26,25 @@ My environment:
 
     ```bash
     tools
-    make -j
+    make -j <NCPU>
     ```
     1. Select BLAS library from ATLAS, OpenBLAS, or MKL
+
+    (In my several investigation) The speed order is MKL > OpenBLAS > ATLAS
+
+    e.g. OpenBLAS
 
     ```bash
     ./extras/install_openblas.sh
     ```
 
-1. Compile kaldi & install
+1. Compile Kaldi & install
 
     ```bash
     cd src
-    ./configure --openblas-root=../tools/OpenBLAS/install
-    make -j
+    # ESPnet uses only feature extractor, so you can disable CUDA
+    ./configure --openblas-root=../tools/OpenBLAS/install --use-cuda=no
+    # If you'll use CUDA
+    ./configure --openblas-root=../tools/OpenBLAS/install --cudatk-dir=/usr/local/cuda-10.0
+    make -j clean depend; make -j <NCPU>
     ```
