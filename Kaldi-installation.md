@@ -45,6 +45,6 @@ My environment:
     # ESPnet uses only feature extractor, so you can disable CUDA
     ./configure --openblas-root=../tools/OpenBLAS/install --use-cuda=no
     # If you'll use CUDA
-    ./configure --openblas-root=../tools/OpenBLAS/install --cudatk-dir=/usr/local/cuda-10.0
+    # ./configure --openblas-root=../tools/OpenBLAS/install --cudatk-dir=/usr/local/cuda-10.0
     make -j clean depend; make -j <NCPU>
     ```
