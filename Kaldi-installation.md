@@ -9,6 +9,10 @@
 ## Installation example in my environment
 The following works for me (@kamo-naoyuki)
 
+Kaldi's requirements:
+- OS: Ubuntu, CentOS, etc. MacOSX, Windows, Cygwin
+- GCC >= 4.7
+
 My environment:
 - CentOS Linux release 7.6.1810 (Core)
 - gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-36)
