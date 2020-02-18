@@ -22,7 +22,7 @@ My environment:
     git clone https://github.com/kaldi-asr/kaldi
     cd kaldi
     ```
-1. Install tool
+1. Install tools
 
     ```bash
     tools
