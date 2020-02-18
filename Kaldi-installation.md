@@ -36,10 +36,21 @@ My environment:
 
     (In my several investigation) The speed order is MKL > OpenBLAS > ATLAS
 
-    e.g. OpenBLAS
+    - OpenBLAS
 
     ```bash
     ./extras/install_openblas.sh
+    ```
+    - MKL (You need sudo privilege)
+
+    ```bash
+    sudo ./extras/install_openblas.sh
+    ```
+    - ATLAS
+
+    ```bash
+    # Ubuntu
+    sudo apt-get install libatlas-base-dev
     ```
 
 1. Compile Kaldi & install
