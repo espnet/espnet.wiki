@@ -12,7 +12,8 @@ Now the status is still **under development**, so please be very careful to  use
    - Thus, the providing of the pretrained model is a long way off.
 - We started this project with ASR part, so TTS, MT, ST, etc. are also untouched.
 
-## Why ESPnet2?
+
+## Project key points
 
 - **Chainer free**: Discarding Chainer completely. 
   - The devleopment of Chainer is stopped at v7: https://chainer.org/announcement/2019/12/05/released-v7.html
@@ -26,7 +27,7 @@ Now the status is still **under development**, so please be very careful to  use
       - We support both raw wave inputting and extracted feature.
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - **Task class**: Common system for building training tools among each tasks, ASR, TTS, LM, etc. just like `Fairseq Task` idea.
-
+  - We have too much duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
 
 ## New features
 - Distributed data-parallel training (Not enough tested)
