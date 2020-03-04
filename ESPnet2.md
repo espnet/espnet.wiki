@@ -7,7 +7,7 @@ and we'll port all features in current ESPnet to ESPNet2.
 
 Now the status is still **under development**, so please be very careful to  use with understanding following cautions:
 
-- There might be fatal bugs related to essential matter.
+- There might be fatal bugs related to essential parts.
 - We haven't achieved comparable results on all tasks.
    - Thus, the providing of the pretrained model is a long way off.
 - We started this project with ASR part, so TTS, MT, ST, etc. are also untouched.
