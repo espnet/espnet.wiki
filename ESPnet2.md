@@ -19,10 +19,10 @@ Now the status is still **under development**, so please be very careful to  use
   - We'll use PyTorch only for the time being.
 - **Kaldi free**
   - It's not mandatory to compile Kaldi.
-  - We still support the feature made by Kaldi optional in all recipes.
+  - We still support the features made by Kaldi optional in all recipes.
   - We still follow Kaldi style. i.e. depending on `utils/` scripts of Kaldi.
 - **On the fly** feature extraction & text preprocessing for training
-  - You don't need to extract the feature file before training, but just inputting wave data directly.
+  - You don't need to extract the features file before training, but just inputting wave data directly.
       - We support both raw wave inputting and extracted feature.
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - **Task class**: Common system for building training tools among each tasks, ASR, TTS, LM, etc. just like `Fairseq Task` idea.
