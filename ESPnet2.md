@@ -2,8 +2,10 @@
 
 # ESPnet2
 
-We are planning to transport all features in ESPnet1 to ESPnet2 with many re-factoring,
-but now the status is **under development**, so please be very careful to  use with understanding following cautions:
+We are planning super major update for the main modules, called as `ESPnet2`, 
+and we'll port all features in current ESPnet to ESPNet2.
+
+Now the status is still **under development**, so please be very careful to  use with understanding following cautions:
 
 - There might be fatal bugs related to essential matter.
 - We haven't achieved comparable results on all tasks.
