@@ -18,8 +18,8 @@ Now the status is still **under development**, so please be very careful to  use
   - The development of Chainer is stopped at v7: https://chainer.org/announcement/2019/12/05/released-v7.html
 - **Kaldi free**
   - It's not mandatory to compile Kaldi.
-  - We still support the features made by Kaldi optional in all recipes.
-  - We still follow Kaldi style. i.e. depending on `utils/` scripts of Kaldi.
+  - We still support the features made by Kaldi optionally.
+  - We still follow Kaldi style. i.e. depending on `utils/` of Kaldi.
 - **Task class**: Common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea.
   - We have too much duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
 - **On the fly** feature extraction & text preprocessing for training
