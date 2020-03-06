@@ -36,3 +36,10 @@ Now the status is still **under development**, so please be very careful to  use
 
 
 ## New style egs: `egs2/`
+
+## TODO
+
+- Specaugment
+- Word LM
+- Batch decoding
+- Transducer
