@@ -7,12 +7,12 @@ We are planning super major update, called `ESPnet2`, for the main modules and w
 Now the status is still **under development**, so please be very careful to  use with understanding following cautions:
 
 - There might be fatal bugs related to essential parts.
-- We haven't achieved comparable results on all tasks.
+- We haven't achieved comparable results on all tasks yet.
    - Thus, the providing of the pretrained model is a long way off.
-- We started this project with ASR part, so TTS, MT, ST, etc. are also untouched.
+- We started this project with ASR part.
 
 
-## Project key points
+## Key points
 
 - **Chainer free**
   - Discarding Chainer completely. 
@@ -28,14 +28,8 @@ Now the status is still **under development**, so please be very careful to  use
   - You don't need to create the features file before training, but just inputting wave data directly.
       - We support both raw wave inputting and extracted feature.
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
-
-## New features
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
-- Command line interface 
-
-
-## New style egs: `egs2/`
 
 ## TODO
 
