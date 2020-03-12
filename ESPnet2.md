@@ -50,7 +50,7 @@ Now the status is still **under development**, so please be very careful to  use
        - In addition, scp files are originally prepared in Kaldi, so we can directly input these file as it is without converting to the other format.
 - New IO system
     ```bash
-    % python -m  espnet2.bin.asr_train \
+    % python -m espnet2.bin.asr_train \
        --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
        --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
     ```
