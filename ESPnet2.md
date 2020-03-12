@@ -30,6 +30,8 @@ Now the status is still **under development**, so please be very careful to  use
           def build_model(cls, args):
               ...
               return model
+      if __name__ == "__main__":
+          NewTask.main()
       ```
 - **On the fly** feature extraction & text preprocessing for training
   - You don't need to create the features file before training, but just inputting wave data directly.
