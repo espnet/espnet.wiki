@@ -30,7 +30,15 @@ Now the status is still **under development**, so please be very careful to  use
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 - More flexible IO system
-   - Discarding JSON format for describing training corpus.
+   - Discarding JSON format for describing training corpus and use `scp` file, which is a text file describing a pair of the sample id and the file path with space delimiter per lines.
+   ```
+   # e.g. wav.scp
+   sample_id_A /data/path/foo.wav
+   sample_id_B /data/path/bar.wav
+   ```
+       - A dict object generated from large JSON file requires much memory and it also takes much times to parse such JSON file.
+       
+       - To simplify the data preparation
    - New interface related to :
    ```bash
    % python -m  espnet2.bin.asr_train \
