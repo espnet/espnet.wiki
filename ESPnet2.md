@@ -31,6 +31,7 @@ Now the status is still **under development**, so please be very careful to  use
               ...
               return model
       if __name__ == "__main__":
+          # Start training
           NewTask.main()
       ```
 - **On the fly** feature extraction & text preprocessing for training
