@@ -29,22 +29,23 @@ Now the status is still **under development**, so please be very careful to  use
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
-- More flexible IO system
-   - Discarding JSON format for describing training corpus and use `scp` file, which is a text file describing a pair of the sample id and the file path with space delimiter per lines.
+- Corpus format
+   - Discarding JSON format for describing training corpus in espnet1 and instead of it, using `scp` file, which is a text file describing a pair of the sample id and the file path with space delimiter per lines.
    ```
    # e.g. wav.scp
    sample_id_A /data/path/foo.wav
    sample_id_B /data/path/bar.wav
    ```
-       - A dict object generated from large JSON file requires much memory and it also takes much times to parse such JSON file.
-       
-       - To simplify the data preparation
-   - New interface related to :
-   ```bash
-   % python -m  espnet2.bin.asr_train \
-       --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
-       --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
-   ```
+   - Why do we discards JSON?
+       - A dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
+       - Alternatively, scp file can be parsed per line, so 
+       - In addition, scp files are originally prepared in recipes in Kaldi, so we can directly input these file as it is without converting to the other format
+- New IO system:
+```bash
+% python -m  espnet2.bin.asr_train \
+   --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
+   --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
+```
   - The format of this option is `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
   - `--train_data_path_and_name_and_type` can be repeated as you need.
   - "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
