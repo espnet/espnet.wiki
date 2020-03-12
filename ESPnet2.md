@@ -22,7 +22,7 @@ Now the status is still **under development**, so please be very careful to  use
   - We still follow Kaldi style. i.e. depending on `utils/` of Kaldi.
 - **Task class**
   - Common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea.
-  - We have too much duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
+  - We have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
       - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
       ```python
       class NewTask(AbsTask):
