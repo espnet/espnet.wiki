@@ -7,7 +7,7 @@ We are planning super major update, called `ESPnet2`, for the main modules and w
 Now the status is still **under development**, so please be very careful to  use with understanding following cautions:
 
 - There might be fatal bugs related to essential parts.
-- We haven't achieved comparable results on all tasks yet.
+- We haven't achieved comparable results on each tasks yet.
    - Thus, the providing of the pretrained model is a long way off.
 
 
@@ -46,15 +46,15 @@ Now the status is still **under development**, so please be very careful to  use
    --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
    --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
 ```
-  - The format of this option is `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
-  - `--train_data_path_and_name_and_type` can be repeated as you need.
-  - "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
-  ```python
-  # In training iteration
-  batch = {"speech": Tensor, "text": Tensor}
-  model(**batch)
-  ```
-  - Though arbitrary dictionary can be created by this system, but each Tasks handles the specific name data for specific purpose. e.g. ASR Task requires `input` and `text` keys and each values are used for input data and target data respectively.
+    - The format of this option is `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
+    - `--train_data_path_and_name_and_type` can be repeated as you need.
+    - "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
+    ```python
+    # In training iteration
+    batch = {"speech": Tensor, "text": Tensor}
+    model(**batch)
+    ```
+    - Though arbitrary dictionary can be created by this system, but each Tasks handles the specific name data for specific purpose. e.g. ASR Task requires `input` and `text` keys and each values are used for input data and target data respectively.
 
 ## TODO
 
