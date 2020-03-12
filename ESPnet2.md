@@ -20,6 +20,10 @@ Now the status is still **under development**, so please be very careful to  use
   - It's not mandatory to compile Kaldi.
   - We still support the features made by Kaldi optionally.
   - We still follow Kaldi style. i.e. depending on `utils/` of Kaldi.
+- **On the fly** feature extraction & text preprocessing for training
+  - You don't need to create the features file before training, but just inputting wave data directly.
+      - We support both raw wave inputting and extracted feature.
+  - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - **Task class**
   - Common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea.
   - We have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
@@ -34,10 +38,6 @@ Now the status is still **under development**, so please be very careful to  use
           # Start training
           NewTask.main()
       ```
-- **On the fly** feature extraction & text preprocessing for training
-  - You don't need to create the features file before training, but just inputting wave data directly.
-      - We support both raw wave inputting and extracted feature.
-  - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 - New corpus format
