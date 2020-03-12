@@ -29,7 +29,7 @@ Now the status is still **under development**, so please be very careful to  use
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
-- Corpus format
+- New corpus format
    - Discarding JSON format for describing training corpus in espnet1 and instead of it, using `scp` file, which is a text file describing a pair of the sample id and the file path with space delimiter per lines.
    ```
    # e.g. wav.scp
