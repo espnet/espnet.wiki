@@ -26,9 +26,10 @@ Now the status is still **under development**, so please be very careful to  use
       - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
       ```python
       class NewTask(AbsTask):
-      @classmethod
-      def build_model(cls, args):
-          return model
+          @classmethod
+          def build_model(cls, args):
+              ...
+              return model
       ```
 - **On the fly** feature extraction & text preprocessing for training
   - You don't need to create the features file before training, but just inputting wave data directly.
