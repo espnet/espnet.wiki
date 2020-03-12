@@ -33,7 +33,6 @@ Now the status is still **under development**, so please be very careful to  use
    - Discarding JSON format for describing training corpus.
    - New interface related to :
    ```bash
-   # it indicates inputting multiple features for your model.
    % python -m  espnet2.bin.asr_train \
        --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
        --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
