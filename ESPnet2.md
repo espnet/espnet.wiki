@@ -36,11 +36,9 @@ Now the status is still **under development**, so please be very careful to  use
    sample_id_A /data/path/foo.wav
    sample_id_B /data/path/bar.wav
    ```
-   - In kaldi `scp` file just only indicates `wav.scp` or `feats.scp`, which describes the file path of `kaldi-ark` file, but we use this word as more extended file format.
-       - i.e. Our `scp` supports `wav`, `flac`, `kaldi-ark`, `npy`.
    - Why do we discard JSON format?
        - A dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
-       - Alternatively, scp file can be parsed per line, so 
+           - The reason why JSON needs much memory is that the byte size of deep structured dict object is very large in Python.
        - In addition, scp files are originally prepared in Kaldi, so we can directly input these file as it is without converting to the other format.
 - New IO system
     ```bash
