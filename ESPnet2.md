@@ -9,7 +9,6 @@ Now the status is still **under development**, so please be very careful to  use
 - There might be fatal bugs related to essential parts.
 - We haven't achieved comparable results on all tasks yet.
    - Thus, the providing of the pretrained model is a long way off.
-- We started this project with ASR part.
 
 
 ## Key points
@@ -47,7 +46,7 @@ Now the status is still **under development**, so please be very careful to  use
   batch = {"speech": Tensor, "text": Tensor}
   model(**batch)
   ```
-  - Though arbitrary dictionary can be created, but each Tasks handles the specific name for specific purpose. e.g. ASR Task requirs `input` and `text` keys and each values.
+  - Though arbitrary dictionary can be created by this system, but each Tasks handles the specific name data for specific purpose. e.g. ASR Task requirs `input` and `text` keys and each values are used for input data and target data respectively.
 
 ## TODO
 
