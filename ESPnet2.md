@@ -23,6 +23,13 @@ Now the status is still **under development**, so please be very careful to  use
 - **Task class**
   - Common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea.
   - We have too much duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
+      - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
+      ```python
+      class NewTask(AbsTask):
+      @classmethod
+      def build_model(cls, args):
+          return model
+      ```
 - **On the fly** feature extraction & text preprocessing for training
   - You don't need to create the features file before training, but just inputting wave data directly.
       - We support both raw wave inputting and extracted feature.
@@ -51,8 +58,8 @@ Now the status is still **under development**, so please be very careful to  use
     - "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
     ```python
     # In training iteration
-    batch = {"speech": Tensor, "text": Tensor}
-    model(**batch)
+    batch = {"speech": ..., "text": ...}
+    loss, stats, weight = model(**batch)
     ```
     - Though arbitrary dictionary can be created by this system, but each Tasks handles the specific name data for specific purpose. e.g. ASR Task requires `input` and `text` keys and each values are used for input data and target data respectively.
 
