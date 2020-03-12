@@ -30,6 +30,24 @@ Now the status is still **under development**, so please be very careful to  use
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
+- More flexible IO system
+   - Discarding JSON format for describing training corpus.
+   - New interface related to :
+   ```bash
+   # it indicates inputting multiple features for your model.
+   % python -m  espnet2.bin.asr_train \
+       --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
+       --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
+   ```
+  - The format of this option is `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
+  - `--train_data_path_and_name_and_type` can be repeated as you need.
+  - "<key-name>" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
+  ```python
+  # In training iteration
+  batch = {"speech": Tensor, "text": Tensor}
+  model(**batch)
+  ```
+  - Though arbitrary dictionary can be created, but each Tasks handles the specific name for specific purpose. e.g. ASR Task requirs `input` and `text` keys and each values.
 
 ## TODO
 
