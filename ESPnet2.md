@@ -46,7 +46,7 @@ Now the status is still **under development**, so please be very careful to  use
   batch = {"speech": Tensor, "text": Tensor}
   model(**batch)
   ```
-  - Though arbitrary dictionary can be created by this system, but each Tasks handles the specific name data for specific purpose. e.g. ASR Task requirs `input` and `text` keys and each values are used for input data and target data respectively.
+  - Though arbitrary dictionary can be created by this system, but each Tasks handles the specific name data for specific purpose. e.g. ASR Task requires `input` and `text` keys and each values are used for input data and target data respectively.
 
 ## TODO
 
