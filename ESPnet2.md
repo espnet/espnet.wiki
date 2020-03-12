@@ -46,7 +46,7 @@ Now the status is still **under development**, so please be very careful to  use
        --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
        --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
     ```
-    - The format of this option is `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
+    - The format: `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
     - `--train_data_path_and_name_and_type` can be repeated as you need.
     - "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
     ```python
