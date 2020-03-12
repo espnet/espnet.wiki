@@ -42,7 +42,6 @@ Now the status is still **under development**, so please be very careful to  use
    - Why do we discard JSON format?
        - A dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
            - The reason why JSON needs much memory is that the byte size of deep structured dict object is very large in Python.
-       - In addition, scp files are originally prepared in Kaldi, so we can directly input these file as it is without converting to the other format.
 - New IO system
     ```bash
     % python -m espnet2.bin.asr_train \
