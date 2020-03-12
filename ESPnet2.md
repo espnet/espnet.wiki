@@ -40,11 +40,9 @@ Now the status is still **under development**, so please be very careful to  use
       ```
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
-- New corpus format
-   - Discarding JSON format for describing training corpus in espnet1.
-   - Why do we discard JSON format?
-       - A dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
-           - The reason why JSON needs much memory is that the byte size of deep structured dict object is very large in Python.
+- Discarding JSON format for describing training corpus in espnet1.
+   - Why do we discard JSON format? Because a dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
+   - The reason why JSON needs much memory is that the byte size of deep structured dict object is very large in Python.
 - New IO system
     ```bash
     % python -m espnet2.bin.asr_train \
