@@ -62,7 +62,34 @@ if __name__ == "__main__":
 - `--train_data_path_and_name_and_type` can be repeated as you need.
 
 
-The argument of `--train_data_path_and_name_and_type` should be given as three values separated by comma, like `<file-path>,<key-name>,<file-format>`. "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
+The argument of `--train_data_path_and_name_and_type` should be given as three values separated by comma, like `<file-path>,<key-name>,<file-format>`. 
+
+"file-format" indicates the format of file specified by "file-path". The followings are examples of supported formats:
+
+```
+# format=npy
+sample_id_a /some/path/a.npy
+sample_id_b /some/path/b.npy
+```
+
+```
+# format=sound
+sample_id_a /some/path/a.flac
+sample_id_b /some/path/a.wav
+```
+
+```
+# format=kaldi_ark
+sample_id_a /some/path/a.ark:1234
+sample_id_b /some/path/a.ark:5678
+```
+
+```
+# format=hdf5
+(just giving 1level-hdf5)
+```
+
+"key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
 
 ```python
 # In training iteration
@@ -96,8 +123,8 @@ class NewTask(AbsTask):
 ```bash
 # The following is expected argument
 python -m espnet2.bin.asr_train \
-    --train_data_path_and_name_and_type=filepath,input,sometype
-    --train_data_path_and_name_and_type=filepath,target,sometype
+    --train_data_path_and_name_and_type=filepath,input,sometype \
+    --train_data_path_and_name_and_type=filepath,target,sometype \
     --train_data_path_and_name_and_type=filepath,auxially_feature,sometype
 # The following raises an error
 python -m espnet2.bin.asr_train \
