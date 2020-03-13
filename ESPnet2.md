@@ -104,7 +104,7 @@ python -m espnet2.bin.asr_train \
     --train_data_path_and_name_and_type=filepath,unknown,sometype
 ```
 
-Actually the intention of this system is just assertion check, so sometimes you may feel stubborn. You can turn off this checking with `--allow_variable_data_keys true`
+Actually the intention of this system is just assertion check, so it may unnecessary sometimes. If feel so, you can turn off this checking with `--allow_variable_data_keys true`.
 
 ```bash
 # Ignore assertion check for data names
