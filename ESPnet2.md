@@ -2,9 +2,8 @@
 
 # ESPnet2
 
-We are planning super major update, called `ESPnet2`, for the main modules and we'll port all features in current ESPnet to ESPNet2.
-
-Now the status is still **under development**, so please be very careful to  use with understanding following cautions:
+We are planning super major update, called `ESPnet2`. We'll port all features in current ESPnet to ESPNet2 with many refactoring¥. 
+However, the developing status is still **under construction** yet, so please be very careful to  use with understanding following cautions:
 
 - There might be fatal bugs related to essential parts.
 - We haven't achieved comparable results on each tasks yet.
