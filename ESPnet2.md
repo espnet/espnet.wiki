@@ -37,17 +37,18 @@ In ESpnet1, we have too many duplication parts in python modules. One of the big
 from espnet2.tasks.abs_task import AbsTask
 class NewTask(AbsTask):
     @classmethod
-        def add_task_arguments(cls, parser):
-            parser.add_arguments(...)
-            ...
-        @classmethod
-        def build_model(cls, args):
-            (...define your model)
-            return model
+    def add_task_arguments(cls, parser):
+        parser.add_arguments(...)
+        ...
+    @classmethod
+    def build_model(cls, args):
+        (...define your model)
+        return model
 if __name__ == "__main__":
     # Start training
     NewTask.main()
 ```
+
 ## New IO system
 ```bash
 % python -m espnet2.bin.asr_train \
