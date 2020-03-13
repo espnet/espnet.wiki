@@ -27,22 +27,22 @@ Now the status is still **under development**, so please be very careful to  use
 - **Task class**
   - Common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea.
   - We have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
-      - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
-      ```python
-      from espnet2.tasks.abs_task import AbsTask
-      class NewTask(AbsTask):
-          @classmethod
-          def add_task_arguments(cls, parser):
-              parser.add_arguments(...)
-              ...
-          @classmethod
-          def build_model(cls, args):
-              (...define your model)
-              return model
-      if __name__ == "__main__":
-          # Start training
-          NewTask.main()
-      ```
+  - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
+  ```python
+  from espnet2.tasks.abs_task import AbsTask
+  class NewTask(AbsTask):
+      @classmethod
+      def add_task_arguments(cls, parser):
+          parser.add_arguments(...)
+          ...
+      @classmethod
+      def build_model(cls, args):
+          (...define your model)
+          return model
+  if __name__ == "__main__":
+      # Start training
+      NewTask.main()
+  ```
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 - Discarding JSON format for describing training corpus in espnet1.
