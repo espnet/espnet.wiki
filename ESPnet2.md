@@ -9,7 +9,7 @@ The developing status is still **under construction** yet, so please be very car
 - There might be fatal bugs related to essential parts.
 - We haven't achieved comparable results to espnet1 on each tasks yet.
 
-## Key points
+## Main changing from ESPnet1
 
 - **Chainer free**
   - Discarding Chainer completely. 
@@ -22,10 +22,10 @@ The developing status is still **under construction** yet, so please be very car
   - You don't need to create the features file before training, but just inputting wave data directly.
       - We support both raw wave inputting and extracted feature.
   - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.
-- Distributed data-parallel training (Not enough tested)
-   - Single node multi GPU training with `DistributedDataParallel` is also supported.
 - Discarding JSON format for describing training corpus in espnet1.
     - Why do we discard JSON format? Because a dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
+- Support distributed data-parallel training (Not enough tested)
+   - Single node multi GPU training with `DistributedDataParallel` is also supported.
 
 ## Task class
 
