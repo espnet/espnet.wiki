@@ -95,7 +95,7 @@ class NewTask(AbsTask):
 python -m espnet2.bin.asr_train \
     --train_data_path_and_name_and_type=filepath,input,sometype
     --train_data_path_and_name_and_type=filepath,target,sometype
-    --train_data_path_and_name_and_type=filepath,tauxially_feature,sometype
+    --train_data_path_and_name_and_type=filepath,auxially_feature,sometype
 # The following raises an error
 python -m espnet2.bin.asr_train \
     --train_data_path_and_name_and_type=filepath,unknown,sometype
