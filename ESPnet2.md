@@ -7,8 +7,6 @@ However, the developing status is still **under construction** yet, so please be
 
 - There might be fatal bugs related to essential parts.
 - We haven't achieved comparable results to espnet1 on each tasks yet.
-   - Thus, the providing of the pretrained model is a long way off.
-
 
 ## Key points
 
