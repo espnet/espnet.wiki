@@ -76,32 +76,37 @@ class NewTask(AbsTask):
     @classmethod
     def required_data_names(cls, inference: bool = False):
         if not inference:
-            retval = ("speech", "text")
+            retval = ("input", "target")
         else:
-            retval = ("speech",)
+            retval = ("input",)
         return retval
 
     @classmethod
     def optional_data_names(cls, inference: bool = False):
-        retval = ()
+        retval = ("auxially_feature",)
         return retval
 ```
 
 
-`required_data_names()` determines the mandatory data names and `optional_data_names()` given optional data. It means that the other names is allowed to given by command line arguments.
+`required_data_names()` determines the mandatory data names and `optional_data_names()` given optional data.  It means that the other names is allowed to given by command line arguments.
 
 ```bash
+# The following is expected argument
+python -m espnet2.bin.asr_train \
+    --train_data_path_and_name_and_type=filepath,input,sometype
+    --train_data_path_and_name_and_type=filepath,target,sometype
+    --train_data_path_and_name_and_type=filepath,tauxially_feature,sometype
 # The following raises an error
 python -m espnet2.bin.asr_train \
-    --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound
+    --train_data_path_and_name_and_type=filepath,unknown,sometype
 ```
 
-Actually the intention of this feature is just assertion check, so sometimes you may feel stubborn. You can turn off this checking with `--allow_variable_data_keys true`
+Actually the intention of this system is just assertion check, so sometimes you may feel stubborn. You can turn off this checking with `--allow_variable_data_keys true`
 
 ```bash
 # The following raises an error
 python -m espnet2.bin.asr_train \
-   --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound \
+   --train_data_path_and_name_and_type=filepath,unknown_name,filetype \
    --allow_variable_data_keys true
 ```
 
