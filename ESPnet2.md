@@ -60,7 +60,36 @@ The developing status is still **under construction** yet, so please be very car
     loss, stats, weight = model(**batch)
     ```
     - Where the `model` is exactly same as the model instance built by `Task.build_model()`.
-    - Though arbitrary dictionary can be created by this system, but each tasks handle the specific name data for specific purpose. e.g. ASR Task requires `speech` and `text` keys and each values are used for input data and target data respectively.
+    - Though arbitrary dictionary can be created by this system, but each tasks assumes that the specific key are given for specific purpose. e.g. ASR Task requires `speech` and `text` keys and each values are used for input data and target data respectively. See again the methods of `Task` class: `required_data_names()` and `optional_data_names()`.
+    ```python
+    class NewTask(AbsTask):
+        @classmethod
+        def required_data_names(cls, inference: bool = False):
+            if not inference:
+                retval = ("speech", "text")
+            else:
+                retval = ("speech",)
+            return retval
+
+        @classmethod
+        def optional_data_names(cls, inference: bool = False):
+            retval = ()
+            return retval
+    ```
+    - `required_data_names()` determines the mandatory data names and `optional_data_names()` given optional data. It means that the other names is allowed to given by command line arguments.
+    ```bash
+    # The following raises an error
+    % python -m espnet2.bin.asr_train \
+       --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound
+    ```
+    - Actually the intention of this feature is just assertion check, so sometimes you may feel stubborn. You can turn off this checking with `--allow_variable_data_keys true`
+    ```bash
+    # The following raises an error
+    % python -m espnet2.bin.asr_train \
+       --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound \
+       --allow_variable_data_keys true
+    ```
+- 
 
 ## TODO
 
