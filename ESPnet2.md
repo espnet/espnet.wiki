@@ -32,8 +32,12 @@ Now the status is still **under development**, so please be very careful to  use
       from espnet2.tasks.abs_task import AbsTask
       class NewTask(AbsTask):
           @classmethod
-          def build_model(cls, args):
+          def add_task_arguments(cls, parser):
+              parser.add_arguments(...)
               ...
+          @classmethod
+          def build_model(cls, args):
+              (...define your model)
               return model
       if __name__ == "__main__":
           # Start training
