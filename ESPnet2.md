@@ -29,6 +29,7 @@ Now the status is still **under development**, so please be very careful to  use
   - We have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
       - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
       ```python
+      from espnet2.tasks.abs_task import AbsTask
       class NewTask(AbsTask):
           @classmethod
           def build_model(cls, args):
