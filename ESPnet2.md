@@ -85,6 +85,18 @@ sample_id_b /some/path/a.ark:5678
 ```
 
 ```
+# format=text_int
+sample_id_a 10 2 4 4
+sample_id_b 3 2 0 1 6 2
+```
+
+```
+# format=text
+sample_id_a hello
+sample_id_b world
+```
+
+```
 # format=hdf5
 (just giving 1level-hdf5)
 ```
