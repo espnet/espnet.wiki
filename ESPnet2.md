@@ -58,8 +58,8 @@ if __name__ == "__main__":
 
 - `--train_data_path_and_name_and_type` can be repeated as you need.
 
-- The format: `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
-- "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
+
+The argument of `--train_data_path_and_name_and_type` should be given as three values separated by comma, like `<file-path>,<key-name>,<file-format>`. "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
 
 ```python
 # In training iteration
