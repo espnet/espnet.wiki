@@ -47,7 +47,9 @@ Now the status is still **under development**, so please be very careful to  use
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 - Discarding JSON format for describing training corpus in espnet1.
    - Why do we discard JSON format? Because a dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
-   - The reason why JSON needs much memory is that the byte size of deep structured dict object is very large in Python.
+       - The reason why JSON needs much memory is that the byte size of deep structured dict object is very large in Python.
+   - We select `scp` like text format instead JSON in ESPnet2.
+       - Alternatively `scp` has very simple format, which describe the sample id and the file path to actual feature file, therefore the parsing times is small and it uses smallest memory since it can't express more complicated structure than just `str-to-str` mapping object.
 - New IO system
     ```bash
     % python -m espnet2.bin.asr_train \
