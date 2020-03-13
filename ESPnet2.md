@@ -88,7 +88,7 @@ class NewTask(AbsTask):
 ```
 
 
-`required_data_names()` determines the mandatory data names and `optional_data_names()` given optional data.  It means that the other names is allowed to given by command line arguments.
+`required_data_names()` determines the mandatory data names and `optional_data_names()` gives optional data.  It means that the other names is allowed to given by command line arguments.
 
 ```bash
 # The following is expected argument
@@ -106,7 +106,7 @@ Actually the intention of this system is just assertion check, so sometimes you 
 ```bash
 # Ignore assertion check for data names
 python -m espnet2.bin.asr_train \
-   --train_data_path_and_name_and_type=filepath,unknown_name,filetype \
+   --train_data_path_and_name_and_type=filepath,unknown_name,sometype \
    --allow_variable_data_keys true
 ```
 
