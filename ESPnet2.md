@@ -62,6 +62,7 @@ Now the status is still **under development**, so please be very careful to  use
     batch = {"speech": ..., "text": ...}
     loss, stats, weight = model(**batch)
     ```
+    - Where the `model` is exactly same as the model instance built by `Task.build_model()`.
     - Though arbitrary dictionary can be created by this system, but each tasks handle the specific name data for specific purpose. e.g. ASR Task requires `speech` and `text` keys and each values are used for input data and target data respectively.
 
 ## TODO
