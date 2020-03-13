@@ -21,75 +21,89 @@ The developing status is still **under construction** yet, so please be very car
 - **On the fly** feature extraction & text preprocessing for training
   - You don't need to create the features file before training, but just inputting wave data directly.
       - We support both raw wave inputting and extracted feature.
-  - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.  
-- **Task class**
-  - Common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea.
-  - We have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
-  - To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
-  ```python
-  from espnet2.tasks.abs_task import AbsTask
-  class NewTask(AbsTask):
-      @classmethod
-      def add_task_arguments(cls, parser):
-          parser.add_arguments(...)
-          ...
-      @classmethod
-      def build_model(cls, args):
-          (...define your model)
-          return model
-  if __name__ == "__main__":
-      # Start training
-      NewTask.main()
-  ```
+  - The preprocessing for Text, tokenization to characters, or sentencepieces, can be also applied in training time.
 - Distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 - Discarding JSON format for describing training corpus in espnet1.
     - Why do we discard JSON format? Because a dict object generated from large JSON file requires much memory and it also takes much times to parse such large JSON file.
-- New IO system
-    ```bash
-    % python -m espnet2.bin.asr_train \
-       --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
-       --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
-    ```
-    - The format: `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
-    - `--train_data_path_and_name_and_type` can be repeated as you need.
-    - "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
-    ```python
-    # In training iteration
-    batch = {"speech": ..., "text": ...}
-    loss, stats, weight = model(**batch)
-    ```
-    - Where the `model` is exactly same as the model instance built by `Task.build_model()`.
-    - Though arbitrary dictionary can be created by this system, but each tasks assumes that the specific key are given for specific purpose. e.g. ASR Task requires `speech` and `text` keys and each values are used for input data and target data respectively. See again the methods of `Task` class: `required_data_names()` and `optional_data_names()`.
-    ```python
-    class NewTask(AbsTask):
-        @classmethod
-        def required_data_names(cls, inference: bool = False):
-            if not inference:
-                retval = ("speech", "text")
-            else:
-                retval = ("speech",)
-            return retval
 
+## Task class
+
+In ESpnet1, we have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
+
+`Task` class is a common system for building training tools among each tasks, ASR, TTS, LM, etc. inspired by `Fairseq Task` idea. To build your own task in ESPnet2, only you have to do is just inheriting `AbsTask` class:
+
+```python
+from espnet2.tasks.abs_task import AbsTask
+class NewTask(AbsTask):
+    @classmethod
+        def add_task_arguments(cls, parser):
+            parser.add_arguments(...)
+            ...
         @classmethod
-        def optional_data_names(cls, inference: bool = False):
-            retval = ()
-            return retval
-    ```
-    - `required_data_names()` determines the mandatory data names and `optional_data_names()` given optional data. It means that the other names is allowed to given by command line arguments.
-    ```bash
-    # The following raises an error
-    % python -m espnet2.bin.asr_train \
-       --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound
-    ```
-    - Actually the intention of this feature is just assertion check, so sometimes you may feel stubborn. You can turn off this checking with `--allow_variable_data_keys true`
-    ```bash
-    # The following raises an error
-    % python -m espnet2.bin.asr_train \
-       --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound \
-       --allow_variable_data_keys true
-    ```
-- 
+        def build_model(cls, args):
+            (...define your model)
+            return model
+if __name__ == "__main__":
+    # Start training
+    NewTask.main()
+```
+## New IO system
+```bash
+% python -m espnet2.bin.asr_train \
+    --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
+    --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
+```
+
+- `--train_data_path_and_name_and_type` can be repeated as you need.
+
+- The format: `--train_data_path_and_name_and_type=<file-path>,<key-name>,<file-format>`
+- "key-name" can be specified as any named and it indicates mini-batch which has each keys as dictionary:
+
+```python
+# In training iteration
+batch = {"speech": ..., "text": ...}
+loss, stats, weight = model(**batch)
+```
+
+Where the `model` is exactly same as the model instance built by `Task.build_model()`. 
+
+Though arbitrary dictionary can be created by this system, but each tasks assumes that the specific key are given for specific purpose. e.g. ASR Task requires `speech` and `text` keys and each values are used for input data and target data respectively. See again the methods of `Task` class: `required_data_names()` and `optional_data_names()`.
+
+```python
+class NewTask(AbsTask):
+    @classmethod
+    def required_data_names(cls, inference: bool = False):
+        if not inference:
+            retval = ("speech", "text")
+        else:
+            retval = ("speech",)
+        return retval
+
+    @classmethod
+    def optional_data_names(cls, inference: bool = False):
+        retval = ()
+        return retval
+```
+
+
+`required_data_names()` determines the mandatory data names and `optional_data_names()` given optional data. It means that the other names is allowed to given by command line arguments.
+
+```bash
+# The following raises an error
+python -m espnet2.bin.asr_train \
+    --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound
+```
+
+Actually the intention of this feature is just assertion check, so sometimes you may feel stubborn. You can turn off this checking with `--allow_variable_data_keys true`
+
+```bash
+# The following raises an error
+python -m espnet2.bin.asr_train \
+   --train_data_path_and_name_and_type=/some/path/wav.scp,unknown_name,sound \
+   --allow_variable_data_keys true
+```
+
 
 ## TODO
 
