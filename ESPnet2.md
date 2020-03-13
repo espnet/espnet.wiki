@@ -35,7 +35,6 @@ In ESpnet1, we have too many duplication parts in python modules. One of the big
 
 ```python
 from espnet2.tasks.abs_task import AbsTask
-
 class NewModel(torch.nn.Module):
     def forward(self, input, target):
         ...
@@ -47,8 +46,7 @@ class NewTask(AbsTask):
         ...
     @classmethod
     def build_model(cls, args):
-        (...define your model)
-        return model
+        return NewModel(...)
 if __name__ == "__main__":
     # Start training
     NewTask.main()
