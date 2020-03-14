@@ -39,14 +39,17 @@ class NewModel(torch.nn.Module):
     def forward(self, input, target):
         ...
         return loss, stats, weight
+
 class NewTask(AbsTask):
     @classmethod
     def add_task_arguments(cls, parser):
         parser.add_arguments(...)
         ...
+
     @classmethod
     def build_model(cls, args):
         return NewModel(...)
+
 if __name__ == "__main__":
     # Start training
     NewTask.main()
