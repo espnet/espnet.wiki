@@ -40,7 +40,7 @@ egs2/     # espnet2 recipes
 
 The usage of recipes is almost same as that of espnet2:
 
-1. First, change directory to the base directory
+1. Change directory to the base directory
 
     ```bash
     # e.g.
@@ -71,7 +71,7 @@ The usage of recipes is almost same as that of espnet2:
     python
     ```
 
-1. Second `run.sh`
+1. Run `run.sh`
 
     ```bash
     ./run.sh
