@@ -27,6 +27,56 @@ The developing status is still **under construction** yet, so please be very car
 - Support distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 
+## Recipes using ESPnet2
+
+You can find the new recipes in `egs2`:
+
+```
+espnet/   # Python modules of epsnet1
+espnet2/  # Python modules of epsnetq
+egs/      # espnet1 recipes
+egs2/     # espnet2 recipes
+```
+
+The usage of recipes is almost same as that of espnet2:
+
+1. First, change directory to the base directory
+
+    ```bash
+    # e.g.
+    cd egs2/an4/asr1/
+    ```
+1. Change the configuration
+
+    ```
+    db.sh      # The directory path of each corpora
+    path.sh    # Setup script for environment variables
+    conf/      # Configuration files for training, inference, etc.
+    scripts/   # Bash utilities of espnet2
+    pyscripts/ # Python utilities of espnet2
+    steps/     # Kaldi utilities
+    utils/     # Kaldi utilities
+    run.sh     # Entry point
+    asr.sh     # Invoked by run.sh
+    ```
+
+    At least, you need to modify `db.sh` for specifying your corpus. For example, you'll the recipe of `egs2/wsj`, you need to modify the shell variable of `WSJ0` and `WSJ1`.
+
+    `path.sh` is used to setup the environment in run.sh. Note that the Python interpreter used for ESPnet is not the current Python of your terminal, but it's the Python which was installed at `tools/`. Thus you need to source `path.sh` to use the Python.
+
+    ```bash
+    source path.sh
+    python
+    ```
+
+1. Second `run.sh`
+
+    ```bash
+    ./run.sh
+    ```
+
+    Note that all shell scripts are supposed to be executed in the same level directory, `egs2/*/asr1`, and they can't be used in other place.
+
 ## Task class
 
 In ESpnet1, we have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
