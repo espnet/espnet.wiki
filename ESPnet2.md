@@ -49,15 +49,17 @@ The usage of recipes is almost same as that of espnet2:
 1. Change the configuration
 
     ```
-    db.sh      # The directory path of each corpora
-    path.sh    # Setup script for environment variables
-    conf/      # Configuration files for training, inference, etc.
-    scripts/   # Bash utilities of espnet2
-    pyscripts/ # Python utilities of espnet2
-    steps/     # Kaldi utilities
-    utils/     # Kaldi utilities
-    run.sh     # Entry point
-    asr.sh     # Invoked by run.sh
+    egs2/an4/asr1/
+      - conf/      # Configuration files for training, inference, etc.
+      - scripts/   # Bash utilities of espnet2
+      - pyscripts/ # Python utilities of espnet2
+      - steps/     # Kaldi utilities
+      - utils/     # Kaldi utilities
+      - db.sh      # The directory path of each corpora
+      - path.sh    # Setup script for environment variables
+      - cmd.sh     # Configuration for your backend of job scheduler
+      - run.sh     # Entry point
+      - asr.sh     # Invoked by run.sh
     ```
 
     At least, you need to modify `db.sh` for specifying your corpus. For example, you'll the recipe of `egs2/wsj`, you need to modify the shell variable of `WSJ0` and `WSJ1`.
