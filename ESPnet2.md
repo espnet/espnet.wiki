@@ -80,6 +80,8 @@ The usage of recipes is almost same as that of espnet2.
     ./run.sh
     ```
 
+    `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
+
     Note that all shell scripts are supposed to be executed in the same level directory, `egs2/*/asr1`, and they can't be used in other place.
 
     ```bash
@@ -95,6 +97,8 @@ The usage of recipes is almost same as that of espnet2.
     ```
 
 ## Configuration for training
+
+### Python interface for configuration file
 You can find the configuration files for DNN training in `conf/train_*.yaml`.
 
 ```bash
@@ -122,6 +126,10 @@ python -m espnet2.bin.asr_train --help
 python -m espnet2.bin.asr_train --print_config
 ```
 
+### Change the configuration from run.sh
+
+We wraps all python commands in `run.sh` and you can also use the python command directly in your terminal, 
+but basically we use `run.sh`.
 
 ## Task class
 
