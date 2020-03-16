@@ -27,6 +27,8 @@ The developing status is still **under construction** yet, so please be very car
 - Support distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 
+## Change configuration
+
 ## Recipes using ESPnet2
 
 You can find the new recipes in `egs2`:
@@ -78,6 +80,17 @@ The usage of recipes is almost same as that of espnet2:
     ```
 
     Note that all shell scripts are supposed to be executed in the same level directory, `egs2/*/asr1`, and they can't be used in other place.
+
+    ```bash
+    # Doesn't work
+    cd egs2/an4/
+    ./asr1/run.sh
+    ```
+    ```bash
+    # Doesn't work
+    cd egs2/an4/asr1/local/
+    ./data.sh
+    ```
 
 ## Task class
 
