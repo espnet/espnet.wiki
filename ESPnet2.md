@@ -47,6 +47,21 @@ The usage of recipes is **almost same** as that of ESPnet1.
     # e.g.
     cd egs2/an4/asr1/
     ```
+
+    Note that all shell scripts are supposed to be executed in the same level directory, `egs2/*/asr1`, and they can't be used in other place.
+
+    ```bash
+    # Doesn't work
+    cd egs2/an4/
+    ./asr1/run.sh
+    ```
+
+    ```bash
+    # Doesn't work
+    cd egs2/an4/asr1/local/
+    ./data.sh
+    ```
+
 1. Change the configuration
 
     ```
@@ -80,19 +95,6 @@ The usage of recipes is **almost same** as that of ESPnet1.
 
     `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
 
-    Note that all shell scripts are supposed to be executed in the same level directory, `egs2/*/asr1`, and they can't be used in other place.
-
-    ```bash
-    # Doesn't work
-    cd egs2/an4/
-    ./asr1/run.sh
-    ```
-
-    ```bash
-    # Doesn't work
-    cd egs2/an4/asr1/local/
-    ./data.sh
-    ```
 
 ## Configuration for training
 
