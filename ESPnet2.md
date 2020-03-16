@@ -33,7 +33,7 @@ You can find the new recipes in `egs2`:
 
 ```
 espnet/   # Python modules of epsnet1
-espnet2/  # Python modules of epsnetq
+espnet2/  # Python modules of epsnet2
 egs/      # espnet1 recipes
 egs2/     # espnet2 recipes
 ```
