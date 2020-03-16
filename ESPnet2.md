@@ -48,6 +48,8 @@ The usage of recipes is **almost same** as that of ESPnet1.
     cd egs2/an4/asr1/
     ```
 
+    `an4` is tiny corpus and can be freely obtained, so it might be suitable for this tutorial.
+
     Note that all shell scripts are supposed to be executed in the same level directory, `egs2/*/asr1`, and they can't be used in other place.
 
     ```bash
