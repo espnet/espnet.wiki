@@ -30,10 +30,10 @@ python -m espnet2.bin.asr_train --print_config
 
 Note that we always use `_` instead of `-` for the separation for option arguments to avoid confusing.
 
-### Multi GPUs or distributed training
+## Multi GPUs or distributed training
 See: 
 
-### About the mini-batch size and the number of GPUs
+## About the mini-batch size and the number of GPUs
 
 In ESPnet1, we support three type of mini-batch type:
 
