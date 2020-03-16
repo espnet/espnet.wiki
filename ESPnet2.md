@@ -64,15 +64,13 @@ The usage of recipes is almost same as that of espnet2.
     ```
 
     - At least, you need to modify `db.sh` for specifying your corpus. For example, you'll the recipe of `egs2/wsj`, you need to change the value of `WSJ0` and `WSJ1`.
-
+        - Some corpus can be freely obtained from WEB and they are written as "downloads/" at the initial state. You can also change them to your corpus path which is already downloaded.
     - `path.sh` is used to setup the environment for `run.sh`. Note that the Python interpreter used for ESPnet is not the current Python of your terminal, but it's the Python which was installed at `tools/`. Thus you need to source `path.sh` to use the Python.
-
     ```bash
     source path.sh
     python
     ```
-
-    - `cmd.sh`
+    - `cmd.sh` is used for specifying the backend of JOB scheduler. If you don't have such system in your machine environment, you don't need to change anything about this file.
 
 1. Run `run.sh`
 
