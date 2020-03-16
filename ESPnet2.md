@@ -38,7 +38,7 @@ egs/      # espnet1 recipes
 egs2/     # espnet2 recipes
 ```
 
-The usage of recipes is almost same as that of espnet2.
+The usage of recipes is **almost same** as that of ESPnet1.
 
 
 1. Change directory to the base directory
