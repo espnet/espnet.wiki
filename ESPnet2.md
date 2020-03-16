@@ -99,8 +99,6 @@ The usage of recipes is **almost same** as that of ESPnet1.
 
 
 ## Configuration for training
-
-### Python interface for configuration file
 You can find the configuration files for DNN training in `conf/train_*.yaml`.
 
 ```bash
@@ -127,6 +125,34 @@ python -m espnet2.bin.asr_train --help
 # Show the all configuration in yaml format
 python -m espnet2.bin.asr_train --print_config
 ```
+
+Note that we always use `_` instead of `-` for the separation for option arguments to avoid confusing.
+
+### About the mini-batch size and the number of GPUs
+
+In ESPnet1, we support three type of mini-batch type:
+
+- --batch-count seq
+- --batch-count b
+- --batch-count frame
+
+For now, ESPnet2 supports only `seq` mode. Do as following to change the batch-size
+
+```bash
+# Change both of the batch_size for training and validation
+python -m espnet2.bin.asr_train --batch_size 20
+# Change the batch_size for validation
+python -m espnet2.bin.asr_train --valid_batch_size 200
+```
+
+The behavior for batch-size when multi-GPU mode is **different from that of ESPNe1**.
+
+- ESPNet1: The batch-size will be multiplied by the number of GPUs.
+- ESPnet2: The batch-size is not changed regardless of the number of GPUs.
+    - Therefore, you should more number of batch-size than the number of GPUs.
+
+
+
 
 ## Instruction for run.sh
 
