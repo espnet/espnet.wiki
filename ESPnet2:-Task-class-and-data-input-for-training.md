@@ -28,7 +28,8 @@ if __name__ == "__main__":
     NewTask.main()
 ```
 
-## New IO system
+## Data input system
+
 ```bash
 % python -m espnet2.bin.asr_train \
     --train_data_path_and_name_and_type=/some/path/tr/wav.scp,speech,sound \
