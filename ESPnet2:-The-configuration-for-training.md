@@ -33,7 +33,7 @@ Note that we always use `_` instead of `-` for the separation for option argumen
 ## Multi GPUs or distributed training
 See: 
 
-## About the mini-batch size and the number of GPUs
+## The relation between mini-batch size and number of GPUs
 
 In ESPnet1, we support three type of mini-batch type:
 
