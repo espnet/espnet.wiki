@@ -98,68 +98,6 @@ The usage of recipes is **almost same** as that of ESPnet1.
     `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
 
 
-## Configuration for training
-You can find the configuration files for DNN training in `conf/train_*.yaml`.
-
-```bash
-ls conf/
-```
-
-We rely on [ConfigArgParse](https://github.com/bw2/ConfigArgParse) for this configuration system. The configuration in yaml format has equivalent effect to the command line argument. e.g. The following two are equivalent:
-
-```yaml
-# config.yaml
-foo: 3
-bar: 4
-```
-```bash
-python -m espnet2.bin.asr_train --config conf/config.yaml
-python -m espnet2.bin.asr_train --foo 3 --bar 4
-```
-
-There are two ways to know the configurable parameters: `--help` and `--print_config`
-
-```bash
-# Show the command line option
-python -m espnet2.bin.asr_train --help
-# Show the all configuration in yaml format
-python -m espnet2.bin.asr_train --print_config
-```
-
-Note that we always use `_` instead of `-` for the separation for option arguments to avoid confusing.
-
-### Multi GPUs or distributed training
-See: 
-
-### About the mini-batch size and the number of GPUs
-
-In ESPnet1, we support three type of mini-batch type:
-
-- --batch-count seq
-- --batch-count b
-- --batch-count frame
-
-For now, ESPnet2 supports only `seq` mode. Do as following to change the batch-size
-
-```bash
-# Change both of the batch_size for training and validation
-python -m espnet2.bin.asr_train --batch_size 20
-# Change the batch_size for validation
-python -m espnet2.bin.asr_train --valid_batch_size 200
-```
-
-The behavior for batch-size when multi-GPU mode is **different from that of ESPNe1**.
-
-- ESPNet1: The batch-size will be multiplied by the number of GPUs.
-    ```bash
-    python -m espnet.bin.asr_train --batch_size 10 --ngpu 2  # Actual batch_size is 20 and each GPU devices are assigned to 10
-    ```
-- ESPnet2: The batch-size is not changed regardless of the number of GPUs.
-    - Therefore, you should more number of batch-size than the number of GPUs.
-    ```bash
-    python -m espnet.bin.asr_train --batch_size 10 --ngpu 2  # Actual batch_size is 10 and each GPU devices are assigned to 5
-    ```
-
 
 
 ## Instruction for run.sh
