@@ -38,7 +38,8 @@ egs/      # espnet1 recipes
 egs2/     # espnet2 recipes
 ```
 
-The usage of recipes is almost same as that of espnet2:
+The usage of recipes is almost same as that of espnet2.
+
 
 1. Change directory to the base directory
 
@@ -94,7 +95,32 @@ The usage of recipes is almost same as that of espnet2:
     ```
 
 ## Configuration for training
+You can find the configuration files for DNN training in `conf/train_*.yaml`.
 
+```bash
+ls conf/
+```
+
+We rely on [ConfigArgParse](https://github.com/bw2/ConfigArgParse) for the system for configuration file. The configuration in yaml format has equivalent effect to the command line argument. e.g. The following two are equivalent:
+
+```yaml
+# config.yaml
+foo: 3
+bar: 4
+```
+```bash
+python -m espnet2.bin.asr_train --config conf/config.yaml
+python -m espnet2.bin.asr_train --foo 3 --bar 4
+```
+
+There are two ways to know the configurable parameters: `--help` and `--print_config`
+
+```bash
+# Show the command line option
+python -m espnet2.bin.asr_train --help
+# Show the all configuration in yaml format
+python -m espnet2.bin.asr_train --print_config
+```
 
 
 ## Task class
