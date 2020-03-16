@@ -27,6 +27,15 @@ The developing status is still **under construction** yet, so please be very car
 - Support distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 
+
+
+### TODO
+
+- Specaugment
+- Word LM
+- Batch decoding
+- Transducer
+
 ## Recipes using ESPnet2
 
 You can find the new recipes in `egs2`:
@@ -108,11 +117,3 @@ but basically we use `run.sh` for typical experiment.
 
 ### How to parse command line arguments in shell scripts? We use utils/parse_options.sh
 
-
-
-## TODO
-
-- Specaugment
-- Word LM
-- Batch decoding
-- Transducer
