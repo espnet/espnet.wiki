@@ -1,6 +1,19 @@
 (draft)
 
-## Configuration for training
+## Show usage
+There are two ways to know the configurable parameters: `--help` and `--print_config`
+
+```bash
+# Show the command line option
+python -m espnet2.bin.asr_train --help
+# Show the all configuration in yaml format
+python -m espnet2.bin.asr_train --print_config
+```
+
+Note that we always use `_` instead of `-` for the separation for option arguments to avoid confusing.
+
+
+## Configuration file
 You can find the configuration files for DNN training in `conf/train_*.yaml`.
 
 ```bash
@@ -14,21 +27,24 @@ We rely on [ConfigArgParse](https://github.com/bw2/ConfigArgParse) for this conf
 foo: 3
 bar: 4
 ```
+
 ```bash
 python -m espnet2.bin.asr_train --config conf/config.yaml
 python -m espnet2.bin.asr_train --foo 3 --bar 4
 ```
 
-There are two ways to know the configurable parameters: `--help` and `--print_config`
+
+## Change the configuration for dict type value
+
+Come parameters are named as `*_conf`, e.g. `optim_conf`, `decoder_conf` and they has the `dict` type value. We also provide the way to configure the nested value in such dict object.  
 
 ```bash
-# Show the command line option
-python -m espnet2.bin.asr_train --help
-# Show the all configuration in yaml format
-python -m espnet2.bin.asr_train --print_config
+# e.g. Change parameters one by one
+python -m espnet2.bin.asr_train --optim_conf lr=0.1 --optim_conf rho=0.8
+# e.g. Give the parameters in yaml format
+python -m espnet2.bin.asr_train --optim_conf "{lr: 0.1, rho: 0.8}"
 ```
 
-Note that we always use `_` instead of `-` for the separation for option arguments to avoid confusing.
 
 ## Multi GPUs or distributed training
 See: 
@@ -38,10 +54,10 @@ See:
 In ESPnet1, we support three type of mini-batch type:
 
 - --batch-count seq
-- --batch-count b
+- --batch-count bin
 - --batch-count frame
 
-For now, ESPnet2 supports only `seq` mode. Do as following to change the batch-size
+For now, ESPnet2 supports only `seq` mode. Do as following to change the batch-size.
 
 ```bash
 # Change both of the batch_size for training and validation
