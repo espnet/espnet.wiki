@@ -124,10 +124,14 @@ python -m espnet2.bin.asr_train --help
 python -m espnet2.bin.asr_train --print_config
 ```
 
-### Change the configuration from run.sh
+## Instruction for run.sh
 
 We wraps all python commands in `run.sh` and you can also use the python command directly in your terminal, 
-but basically we use `run.sh`.
+but basically we use `run.sh` for typical experiment. 
+`run.sh` can handle some command line arguments without any modification.
+
+### How to parse command line arguments in shell scripts? We use utils/parse_options.sh
+
 
 ## Task class
 
