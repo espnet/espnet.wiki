@@ -31,11 +31,13 @@ if __name__ == "__main__":
 ## New IO system
 ```bash
 % python -m espnet2.bin.asr_train \
-    --train_data_path_and_name_and_type=/some/path/wav.scp,speech,sound \
-    --train_data_path_and_name_and_type=/some/path/token_int,text,text_int
+    --train_data_path_and_name_and_type=/some/path/tr/wav.scp,speech,sound \
+    --train_data_path_and_name_and_type=/some/path/tr/token_int,text,text_int \
+    --valid_data_path_and_name_and_type=/some/path/dev/wav.scp,speech,sound \
+    --valid_data_path_and_name_and_type=/some/path/dev/token_int,text,text_int
 ```
 
-- `--train_data_path_and_name_and_type` can be repeated as you need.
+- `--train_data_path_and_name_and_type` and `--valid_data_path_and_name_and_type` can be repeated as you need.
 
 
 The argument of `--train_data_path_and_name_and_type` should be given as three values separated by comma, like `<file-path>,<key-name>,<file-format>`. 
