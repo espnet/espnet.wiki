@@ -1,7 +1,7 @@
 (draft)
 
 ## Show usage
-There are two ways to know the configurable parameters: `--help` and `--print_config`
+There are two ways to know the command line options: `--help` and `--print_config`
 
 ```bash
 # Show the command line option
@@ -9,6 +9,8 @@ python -m espnet2.bin.asr_train --help
 # Show the all configuration in yaml format
 python -m espnet2.bin.asr_train --print_config
 ```
+
+In this section, we use `espnet2.bin.asr_train` for an example, but all training tools based on `Task` class has same interface;
 
 Note that ESPnet2 always selects`_` instead of `-` for the separation for the name of option to avoid confusing.
 
@@ -48,10 +50,29 @@ python -m espnet2.bin.asr_train --optim_conf "{lr: 0.1, rho: 0.8}"
 
 ## Resume training process
 
+```bash
+python -m espnet2.bin.asr_train --resume true
+```
+
+The state of training process is saved at the end of every epoch as `checkpoint.pt` and the training process can be resumed from the start of the next epoch. Checkpoint includes the following states. 
+
+- Model states
+- Optimizer states
+- Scheduler states
+- Reporter states
+
+
 ## Change logging interval
 
-## Multi GPUs or distributed training
-See: 
+## Multi GPUs
+
+```bash
+python -m espnet2.bin.asr_train --ngpu 2
+```
+
+We doesn't provide
+
+
 
 ## The relation between mini-batch size and number of GPUs
 
