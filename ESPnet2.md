@@ -111,6 +111,32 @@ but `run.sh` itself is quite configurable and you can live comfortably with it i
 
 ### How to parse command line arguments in shell scripts?
 
+All shell script in espnet/espnet2 depends on [utils/parse_options.sh](https://github.com/kaldi-asr/kaldi/blob/master/egs/wsj/s5/utils/parse_options.sh) to parase command line arguments.
+
+e.g. If the script has `ngpu` option
+
+```bash
+#!/bin/bash
+# run.sh
+ngpu=1
+. utils/parse_options.sh
+echo ${ngpu}
+```
+
+Then you can change the value as following:
+
+```bash
+$ ./run.sh --ngpu 2
+echo 2
+```
+
+You can also show the help message if it supports.
+
+```bash
+./run.sh --help
+```
+
+
 ### Start from specified stage and stop at specified state
 The commands in `run.sh` are divided into some steps to clarify the each procedures, e.g. data preparation, training, and evaluation.
 
@@ -120,4 +146,16 @@ You can specify the starting stage and stopping stage.
 ./run.sh --stage 2 --stop-stage 6
 ```
 
-## Change the configuration for training
+### Change the configuration for training
+See  about the usage of training tool.
+
+(The following is the case of ASR training and you need to replace accordingly)
+
+```bash
+# Give configuration file
+./run.sh --asr_train_config conf/train_asr.yaml
+# Give arguments to training tool directly
+./run.sh
+```
+
+
