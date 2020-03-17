@@ -2,7 +2,7 @@
 
 # ESPnet2
 
-We are planning super major update, called `ESPnet2` to port all features in current ESPnet to ESPNet2 with many refactorings. 
+We are planning super major update, called `ESPnet2` to port all features in current ESPnet to ESPNet2. 
 
 The developing status is still **under construction** yet, so please be very careful to  use with understanding following cautions:
 
@@ -106,8 +106,7 @@ The usage of recipes is **almost same** as that of ESPnet1.
 
 
 ## Instruction for run.sh
-We wraps all python commands in `run.sh`. In some cases, you may need to invoke Python script for more tweaked way, 
-but `run.sh` itself is quite configurable and you can live comfortably with it in many cases.
+We uses all python commands via `run.sh` and you may need to invoke Python script directly in some cases, but `run.sh` itself is configurable and you can live comfortably with it in many cases without any modifications.
 
 ### How to parse command line arguments in shell scripts?
 
