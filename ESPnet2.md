@@ -27,8 +27,6 @@ The developing status is still **under construction** yet, so please be very car
 - Support distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 
-
-
 ### TODO
 
 - Specaugment
@@ -107,13 +105,19 @@ The usage of recipes is **almost same** as that of ESPnet1.
     `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
 
 
-
-
 ## Instruction for run.sh
+We wraps all python commands in `run.sh`. In some cases, you may need to invoke Python script for more tweaked way, 
+but `run.sh` itself is quite configurable and you can live comfortably with it in many cases.
 
-We wraps all python commands in `run.sh` and you can also use the python command directly in your terminal, 
-but basically we use `run.sh` for typical experiment. 
-`run.sh` can handle some command line arguments without any modification.
+### How to parse command line arguments in shell scripts?
 
-### How to parse command line arguments in shell scripts? We use utils/parse_options.sh
+### Start from specified stage and stop at specified state
+The commands in `run.sh` are divided into some steps to clarify the each procedures, e.g. data preparation, training, and evaluation.
 
+You can specify the starting stage and stopping stage.
+
+```bash
+./run.sh --stage 2 --stop-stage 6
+```
+
+## Change the configuration for training
