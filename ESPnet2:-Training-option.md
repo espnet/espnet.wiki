@@ -111,5 +111,8 @@ Give `--accum_grad <int>` to use this option.
 python -m espnet.bin.asr_train --accum_grad 2
 ```
 
- The effective batch_size is *almost* same as `accum_grad * batch_size`.
-The difference can comes from some statistical layers e.g. BatchNormalization, or the batch_size is not unified for each iterations.
+ The effective batch_size is *almost* same as `accum_grad * batch_size` except for:
+
+- The random state
+- Some statistical layers based on mini-batch e.g. BatchNormalization
+- The case that the batch_size is not unified for each iterations.
