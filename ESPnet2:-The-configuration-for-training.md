@@ -80,7 +80,7 @@ The behavior for batch-size when multi-GPU mode is **different from that of ESPN
 
 Note that even espnet1, if using `bin` or `frame` batch-count, this changing of batch_size is not done.
 
-## Accumulate gradient: If you don't have enough GPU memory
+## Gradient accumulating : If you don't have enough GPU memory
 In general, there are three measures to deal large model architecture than your GPU device memory when Training.
 
 - Using more number of GPUs
