@@ -34,6 +34,7 @@ python -m espnet2.bin.asr_train --foo 3 --bar 4
 ```
 
 
+
 ## Change the configuration for dict type value
 
 Come parameters are named as `*_conf`, e.g. `optim_conf`, `decoder_conf` and they has the `dict` type value. We also provide the way to configure the nested value in such dict object.  
@@ -45,6 +46,9 @@ python -m espnet2.bin.asr_train --optim_conf lr=0.1 --optim_conf rho=0.8
 python -m espnet2.bin.asr_train --optim_conf "{lr: 0.1, rho: 0.8}"
 ```
 
+## Resume training process
+
+## Change logging interval
 
 ## Multi GPUs or distributed training
 See: 
