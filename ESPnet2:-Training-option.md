@@ -20,7 +20,7 @@ You can find the configuration files for DNN training in `conf/train_*.yaml`.
 ls conf/
 ```
 
-We rely on [ConfigArgParse](https://github.com/bw2/ConfigArgParse) for this configuration system. The configuration in yaml format has equivalent effect to the command line argument. e.g. The following two are equivalent:
+We adopts [ConfigArgParse](https://github.com/bw2/ConfigArgParse) for this configuration system. The configuration in yaml format has equivalent effect to the command line argument. e.g. The following two are equivalent:
 
 ```yaml
 # config.yaml
