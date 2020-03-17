@@ -1,5 +1,5 @@
 (draft)
-# Task class and data inpu for training
+# Task class and data input system for training
 ## Task class
 
 In ESpnet1, we have too many duplication parts in python modules. One of the big purposes of ESPnet2 is providing common interface and enable to focus more on the unique parts of each tasks.
