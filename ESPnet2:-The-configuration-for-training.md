@@ -78,3 +78,22 @@ The behavior for batch-size when multi-GPU mode is **different from that of ESPN
     python -m espnet.bin.asr_train --batch_size 10 --ngpu 2  # Actual batch_size is 10 and each GPU devices are assigned to 5
     ```
 
+Note that even espnet1, if using `bin` or `frame` batch-count, this changing of batch_size is not done.
+
+## Accumulate gradient: If you don't have enough GPU memory
+In general, there are three measures to deal large model architecture than your GPU device memory when Training.
+
+- Using more number of GPUs
+- Using [torch.utils.checkpoint](https://pytorch.org/docs/stable/checkpoint.html)
+- Accumulate gradient
+    - Split a mini-batch into several numbers and forward and backward for each pieces and accumulate the gradients, while optimizer's updating is invoked every the number of forwarding just like following:
+    ```python
+    # accum_grad is the number of pieces
+    for i, batch in enumerate(iterator):
+        loss = net(batch)
+        (loss / accum_grad).backward()
+        if i % accum_grad:
+            optim.update()
+    ``` 
+    - Give `--accum_grad <int>` to use this option.
+        - The effective batch_size will be `accum_grad * batch_size`.
