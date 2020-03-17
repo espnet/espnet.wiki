@@ -39,9 +39,7 @@ if __name__ == "__main__":
 ```
 
 - `--train_data_path_and_name_and_type` and `--valid_data_path_and_name_and_type` can be repeated as you need.
-
-
-The argument of `--train_data_path_and_name_and_type` should be given as three values separated by comma, like `<file-path>,<key-name>,<file-format>`. 
+- The argument of `--train_data_path_and_name_and_type` should be given as three values separated by comma, like `<file-path>,<key-name>,<file-format>`. 
 
 "file-format" indicates the format of file specified by "file-path". The followings are examples of supported formats:
 
@@ -130,3 +128,4 @@ python -m espnet2.bin.asr_train \
    --train_data_path_and_name_and_type=filepath,unknown_name,sometype \
    --allow_variable_data_keys true
 ```
+
