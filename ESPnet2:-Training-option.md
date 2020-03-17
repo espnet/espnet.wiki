@@ -99,9 +99,10 @@ Split a mini-batch into several numbers and forward and backward for each pieces
 # accum_grad is the number of pieces
 for i, batch in enumerate(iterator):
     loss = net(batch)
-    (loss / accum_grad).backward()
+    (loss / accum_grad).backward()  # Gradients are accumulated
     if i % accum_grad:
-        optim.update()
+        optim.update() 
+        optim.zero_grads()
 ``` 
 
 Give `--accum_grad <int>` to use this option.
