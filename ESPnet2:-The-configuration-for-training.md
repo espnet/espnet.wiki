@@ -85,15 +85,20 @@ In general, there are three measures to deal large model architecture than your 
 
 - Using more number of GPUs
 - Using [torch.utils.checkpoint](https://pytorch.org/docs/stable/checkpoint.html)
-- Accumulate gradient
-    - Split a mini-batch into several numbers and forward and backward for each pieces and accumulate the gradients, while optimizer's updating is invoked every the number of forwarding just like following:
-    ```python
-    # accum_grad is the number of pieces
-    for i, batch in enumerate(iterator):
-        loss = net(batch)
-        (loss / accum_grad).backward()
-        if i % accum_grad:
-            optim.update()
-    ``` 
-    - Give `--accum_grad <int>` to use this option.
-        - The effective batch_size will be `accum_grad * batch_size`.
+- Gradient accumulating 
+
+Gradient accumulating is a technique to handle larger mini-batch than available size.
+
+Split a mini-batch into several numbers and forward and backward for each pieces and accumulate the gradients, while optimizer's updating is invoked every the number of forwarding just like following:
+
+```python
+# accum_grad is the number of pieces
+for i, batch in enumerate(iterator):
+    loss = net(batch)
+    (loss / accum_grad).backward()
+    if i % accum_grad:
+        optim.update()
+``` 
+
+Give `--accum_grad <int>` to use this option. The effective batch_size is *almost* same as `accum_grad * batch_size`.
+The difference can comes from some statistical layers e.g. BatchNormalization, or the batch_size is not unified for each iterations.
