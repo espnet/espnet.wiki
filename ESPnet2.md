@@ -137,7 +137,7 @@ You can also show the help message if it supports.
 ```
 
 
-### Start from specified stage and stop at specified state
+### Start from specified stage and stop at specified stage
 The commands in `run.sh` are divided into some steps to clarify the each procedures, e.g. data preparation, training, and evaluation.
 
 You can specify the starting stage and stopping stage.
