@@ -138,9 +138,7 @@ You can also show the help message if it supports.
 
 
 ### Start from specified stage and stop at specified stage
-The commands in `run.sh` are divided into some steps to clarify the each procedures, e.g. data preparation, training, and evaluation.
-
-You can specify the starting stage and stopping stage.
+The procedures in `run.sh` can be divided into some stages, e.g. data preparation, training, and evaluation. You can specify the starting stage and the stopping stage.
 
 ```bash
 ./run.sh --stage 2 --stop-stage 6
@@ -155,7 +153,7 @@ See  about the usage of training tool.
 # Give configuration file
 ./run.sh --asr_train_config conf/train_asr.yaml
 # Give arguments to training tool directly
-./run.sh
+./run.sh --asr_args "--foo arg --bar arg2"
 ```
 
 
