@@ -18,4 +18,21 @@ You also need to modify the configuration file for specific job scheduler to cha
 
 
 
-##
+## Usage of run.pl
+
+`run.pl`, `queue.pl`, `slurm.pl`, `pbs.pl` and `ssh.pl` have same interface, therefore we can assign any one of them to `${cmd}` in the shell script:
+
+```bash
+nj=4
+${cmd} JOB=1:${nj} JOB.log echo JOB
+```
+
+`JOB=1:${nj}` indicates the parallelization, which is known as "array-job", with `${nj}` number of jobs. `JOB.log` is a destination of the stdout and stderr from jobs. The string of `JOB` will be changed to the job number if it's included in the log file name or command line arguments. i.e. The following commands are almost same as the above command:
+
+```bash
+echo 1 &> 1.log &
+echo 2 &> 2.log &
+echo 3 &> 3.log &
+echo 4 &> 4.log &
+wait
+```
