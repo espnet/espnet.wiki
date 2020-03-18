@@ -25,7 +25,7 @@ nj=4
 ${cmd} JOB=1:${nj} JOB.log echo JOB
 ```
 
-`JOB=1:${nj}` indicates the parallelization, which is known as "array-job", with `${nj}` number of jobs. `JOB.log` is a destination of the stdout and stderr from jobs. The string of `JOB` will be changed to the job number if it's included in the log file name or command line arguments. i.e. The following commands are almost same as the above command:
+`JOB=1:${nj}` indicates the parallelization, which is known as "array-job", with `${nj}` number of jobs. `JOB.log` is a destination of the stdout and stderr from jobs. The string of `JOB` will be changed to the job number if it's included in the log file name or command line arguments. i.e. The following commands are almost same as the above:
 
 ```bash
 echo 1 &> 1.log &
