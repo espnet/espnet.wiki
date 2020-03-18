@@ -178,7 +178,7 @@ python -m espnet.bin.asr_train --accum_grad 2
 - Some statistical layers based on mini-batch e.g. BatchNormalization
 - The case that the batch_size is not unified for each iterations.
 
-## Using apex: half precision or mixed precision training
+## Using apex: mixed precision training
 See also: https://github.com/NVIDIA/apex
 
 ```bash
