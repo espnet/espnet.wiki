@@ -88,7 +88,7 @@ Note that he training process can't be resumed at the middle of an epoch because
 epoch_iter_factory = Task.build_epoch_iter_factory()
 for epoch in range(max_epoch):
     iterator = epoch_iter_factory.build_iter(epoch)
-``
+```
 
 Therefore, the training can be resumed at the start of the epoch.
 
