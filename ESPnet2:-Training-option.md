@@ -14,6 +14,14 @@ In this section, we use `espnet2.bin.asr_train` for an example, but all training
 
 Note that ESPnet2 always selects`_` instead of `-` for the separation for the name of option to avoid confusing.
 
+A notable feature of `--print_config` is that it shows the configuration parsing with the given arguments dynamically: You can look up the parameters for changeable class for example.
+
+```bash
+# Show parameters of Adam optimizer
+python -m espnet2.bin.asr_train --optim adam --print_config
+# Show parameters of ReduceLROnPlateau scheduler
+python -m espnet2.bin.asr_train --scheduler ReduceLROnPlateau --print_config
+```
 
 ## Configuration file
 You can find the configuration files for DNN training in `conf/train_*.yaml`.
