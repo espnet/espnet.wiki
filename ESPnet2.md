@@ -17,6 +17,7 @@ The developing status is still **under construction** yet, so please be very car
 - **Kaldi free**
   - It's not mandatory to compile Kaldi.
   - We still support the features made by Kaldi optionally.
+      - **If you find somewhere requires Kaldi mandatory, please report it. This should be dealt as a bug in ESPnet2.**
   - We still follow Kaldi style. i.e. depending on `utils/` of Kaldi.
 - **On the fly** feature extraction & text preprocessing for training
   - You don't need to create the features file before training, but just inputting wave data directly.
