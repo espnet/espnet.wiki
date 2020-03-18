@@ -174,3 +174,21 @@ python -m espnet.bin.asr_train --accum_grad 2
 - The random state
 - Some statistical layers based on mini-batch e.g. BatchNormalization
 - The case that the batch_size is not unified for each iterations.
+
+
+## Reprodusibility and determinism
+There are some possibilities to make training not-reproducible.
+
+- Initialization of parameters which comes from pytorch/espnet version difference.
+- Reducing order for float values when multi GPUs
+    - I don't know whether NCCL is deterministic or not.
+- Random seed difference
+    - We fixed the random seed for each epochs, so the randomness should be reproduced even if the process is resumed.
+- CuDNN or some non-deterministic operations for CUDA: See https://pytorch.org/docs/stable/notes/randomness.html
+
+By default, CUDNN performs non-deterministic mode and it can be changed by:
+
+```bash
+python -m espnet.bin.asr_train --cudnn_deterministic true
+```
+
