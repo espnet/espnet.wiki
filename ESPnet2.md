@@ -2,7 +2,7 @@
 
 # ESPnet2
 
-We are planning super major update, called `ESPnet2` to port all features in current ESPnet to ESPNet2. 
+We are planning super major update, called `ESPnet2`, to port all features in current ESPnet to ESPNet2. 
 
 The developing status is still **under construction** yet, so please be very careful to  use with understanding following cautions:
 
