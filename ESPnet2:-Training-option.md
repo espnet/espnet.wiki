@@ -36,7 +36,6 @@ python -m espnet2.bin.asr_train --foo 3 --bar 4
 ```
 
 
-
 ## Change the configuration for dict type value
 
 Come parameters are named as `*_conf`, e.g. `optim_conf`, `decoder_conf` and they has the `dict` type value. We also provide the way to configure the nested value in such dict object.  
@@ -63,6 +62,35 @@ The state of training process is saved at the end of every epoch as `checkpoint.
 
 
 ## Change logging interval
+The result in the middle state of the training will be shown by the specified number: 
+
+```bash
+python -m espnet2.bin.asr_train --log_interval 100
+```
+
+## Change the number of iterations in each epoch
+
+By default, a **epoch** indicates using up whole data in the training corpus and the following steps will also run after training for every epochs:
+
+- Validation
+- Saving model and checkpoint
+- Show result in the epoch
+
+Sometimes the examination after training with whole corpus is too coarse if using large corpus: `--num_iters_per_epoch` restrict the number of iteration of each epochs. 
+
+```bash
+python -m espnet2.bin.asr_train --num_iters_per_epoch 1000
+
+
+Note that he training process can't be resumed at the middle of an epoch because data iterators is stateless, but instead of it, the iterators for each epochs can be built with the specific epoch number deterministically, just like:
+
+```python
+epoch_iter_factory = Task.build_epoch_iter_factory()
+for epoch in range(max_epoch):
+    iterator = epoch_iter_factory.build_iter(epoch)
+``
+
+Therefore, the training can be resumed at the start of the epoch.
 
 ## Multi GPUs
 
