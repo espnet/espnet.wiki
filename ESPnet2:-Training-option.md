@@ -169,7 +169,7 @@ Give `--accum_grad <int>` to use this option.
 python -m espnet.bin.asr_train --accum_grad 2
 ```
 
- The effective batch_size is *almost* same as `accum_grad * batch_size` except for:
+ The effective batch_size is **almost** same as `accum_grad * batch_size` except for:
 
 - The random state
 - Some statistical layers based on mini-batch e.g. BatchNormalization
@@ -186,7 +186,7 @@ There are some possibilities to make training not-reproducible.
     - We fixed the random seed for each epochs, so the randomness should be reproduced even if the process is resumed.
 - CuDNN or some non-deterministic operations for CUDA: See https://pytorch.org/docs/stable/notes/randomness.html
 
-By default, CUDNN performs non-deterministic mode and it can be changed by:
+By default, CuDNN performs non-deterministic mode and it can be changed by:
 
 ```bash
 python -m espnet.bin.asr_train --cudnn_deterministic true
