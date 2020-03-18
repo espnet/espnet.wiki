@@ -78,7 +78,7 @@ python -m espnet2.bin.asr_train --log_interval 100
 
 ## Change the number of iterations in each epoch
 
-By default, a **epoch** indicates using up whole data in the training corpus and the following steps will also run after training for every epochs:
+By default, an ``epoch`` indicates using up whole data in the training corpus and the following steps will also run after training for every epochs:
 
 - Validation
 - Saving model and checkpoint
@@ -106,8 +106,11 @@ Therefore, the training can be resumed at the start of the epoch.
 python -m espnet2.bin.asr_train --ngpu 2
 ```
 
-We doesn't provide
+Just using `CUDA_VISIBLE_DEVICES` to specify the device number:
 
+```bash
+CUDA_VISIBLE_DEVICES=2,3 python -m espnet2.bin.asr_train --ngpu 2
+```
 
 
 ## The relation between mini-batch size and number of GPUs
