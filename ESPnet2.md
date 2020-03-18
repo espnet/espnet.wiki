@@ -16,7 +16,7 @@ The developing status is still **under construction** yet, so please be very car
   - The development of Chainer is stopped at v7: https://chainer.org/announcement/2019/12/05/released-v7.html
 - **Kaldi free**
   - It's not mandatory to compile Kaldi.
-      - **If you find somewhere requiring Kaldi mandatory, please report it. This should be dealt as a bug in ESPnet2.**
+      - **If you find somewhere requiring Kaldi mandatory, please report it. It should be dealt as a bug in ESPnet2.**
   - We still support the features made by Kaldi optionally.
   - We still follow Kaldi style. i.e. depending on `utils/` of Kaldi.
 - **On the fly** feature extraction & text preprocessing for training
@@ -106,10 +106,10 @@ The usage of recipes is **almost same** as that of ESPnet1.
     `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
 
 
-## Instruction for run.sh
+# Instruction for run.sh
 We uses all python commands via `run.sh` and you may need to invoke Python script directly in some cases, but `run.sh` itself is configurable and you can live comfortably with it in many cases without any modifications.
 
-### How to parse command line arguments in shell scripts?
+## How to parse command line arguments in shell scripts?
 
 All shell script in espnet/espnet2 depends on [utils/parse_options.sh](https://github.com/kaldi-asr/kaldi/blob/master/egs/wsj/s5/utils/parse_options.sh) to parase command line arguments.
 
@@ -137,14 +137,14 @@ You can also show the help message if it supports.
 ```
 
 
-### Start from specified stage and stop at specified stage
+## Start from specified stage and stop at specified stage
 The procedures in `run.sh` can be divided into some stages, e.g. data preparation, training, and evaluation. You can specify the starting stage and the stopping stage.
 
 ```bash
 ./run.sh --stage 2 --stop-stage 6
 ```
 
-### Change the configuration for training
+## Change the configuration for training
 See  about the usage of training tool.
 
 (The following is the case of ASR training and you need to replace accordingly)
