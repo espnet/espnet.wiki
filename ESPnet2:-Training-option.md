@@ -10,7 +10,7 @@ python -m espnet2.bin.asr_train --help
 python -m espnet2.bin.asr_train --print_config
 ```
 
-In this section, we use `espnet2.bin.asr_train` for an example, but all training tools based on `Task` class has same interface;
+In this section, we use `espnet2.bin.asr_train` for an example, but all training tools based on `Task` class has same interface.
 
 Note that ESPnet2 always selects`_` instead of `-` for the separation for the name of option to avoid confusing.
 
