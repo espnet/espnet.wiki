@@ -175,6 +175,18 @@ python -m espnet.bin.asr_train --accum_grad 2
 - Some statistical layers based on mini-batch e.g. BatchNormalization
 - The case that the batch_size is not unified for each iterations.
 
+## Using apex: half precision or mixed precision training
+See also: https://github.com/NVIDIA/apex
+
+```bash
+python -m espnet.bin.asr_train --train_dtype float16  # Just training with half precision
+python -m espnet.bin.asr_train --train_dtype float32  # default
+python -m espnet.bin.asr_train --train_dtype float64
+python -m espnet.bin.asr_train --train_dtype O0  # opt_level of apex
+python -m espnet.bin.asr_train --train_dtype O1  # opt_level of apex
+python -m espnet.bin.asr_train --train_dtype O2  # opt_level of apex
+python -m espnet.bin.asr_train --train_dtype O3  # opt_level of apex
+```
 
 ## Reprodusibility and determinism
 There are some possibilities to make training not-reproducible.
