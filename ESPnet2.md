@@ -105,6 +105,11 @@ The usage of recipes is **almost same** as that of ESPnet1.
 
     `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
 
+1. See training log file
+
+    ```bash
+    less
+    ```
 
 # Instruction for run.sh
 We uses all python commands via `run.sh` and you may need to invoke Python script directly in some cases, but `run.sh` itself is configurable and you can live comfortably with it in many cases without any modifications.
