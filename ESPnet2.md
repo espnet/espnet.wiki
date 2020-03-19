@@ -105,11 +105,28 @@ The usage of recipes is **almost same** as that of ESPnet1.
 
     `run.sh` is an example script, which we often call as "recipe", to run all stages related to DNN experiments; data-preparation, training, and evaluation.
 
-1. See training log file
+## See training status
 
-    ```bash
-    less
-    ```
+### Log file
+
+```bash
+less exp/asr_train_<some-name>/train.log
+```
+
+### See images
+
+```bash
+# Acc
+eog exp/asr_train_<some-name>/images/acc.img
+# Attention
+eog exp/asr_train_<some-name>/<sample-id>/<param-name>.img
+```
+
+### Use tensorboard
+
+```bash
+tensorboard --logdir exp/asr_train_<some-name>/tensorboard/
+```
 
 # Instruction for run.sh
 We uses all python commands via `run.sh` and you may need to invoke Python script directly in some cases, but `run.sh` itself is configurable and you can live comfortably with it in many cases without any modifications.
