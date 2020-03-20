@@ -14,7 +14,8 @@ class NewModel(ESPnetModel):
     def forward(self, input, target):
         # loss: The loss of the task. Must be scalar value.
         # stats: A dict object, used for logging and validation criterion
-        # weight: A scalar value which is used for normalization of loss and stats values among each mini-batches
+        # weight: A scalar value which is used for normalization of loss and stats values among each mini-batches. 
+        #         In many cases, this value should be equal to the mini-batch-size
         return loss, stats, weight
 
 class NewTask(AbsTask):
