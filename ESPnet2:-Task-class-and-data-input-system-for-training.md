@@ -8,7 +8,7 @@ In ESpnet1, we have too many duplication parts in python modules. One of the big
 
 ```python
 from espnet2.tasks.abs_task import AbsTask
-from espnet2.train.espnet_model import ESPnetModel
+from espnet2.train.abs_espnet_model import AbsESPnetModel
 
 class NewModel(ESPnetModel):
     def forward(self, input, target):
