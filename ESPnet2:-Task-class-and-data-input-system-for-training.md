@@ -215,8 +215,7 @@ We provide common collate_fn. This function can support many cases, so you might
     ```
 - If the feature is not sequence data, this behavior can be disable.
     ```python
-    python -m new_task
-        --train_data_path_and_name_and_type=filepath,foo,npy
+    python -m new_task --train_data_path_and_name_and_type=filepath,foo,npy
     ```
     ```python
     CommonCollateFn(not_sequence=["foo"])
