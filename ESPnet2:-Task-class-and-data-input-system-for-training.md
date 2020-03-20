@@ -166,35 +166,36 @@ class NewTask(AbsTask):
 ```python
 def collcate_fn(data):
     # data is a list of the return value of Dataset class:
-    (...touch data)
-    return data
+    modified_data = (...touch data)
+    return modified_data
 
 from torch.utils.data import DataLoader
 data_loader = DataLoader(dataset, collcate_fn=collcate_fn)
+for modified_data in data_loader:
+    ...
 ```
 
-The type of argument is determined by the input `dataset` class and our dataset is always `espnet2.train.dataset.ESPnetDataset`, which the return value is a dict of tensor, 
+The type of argument is determined by the input `dataset` class and our dataset is always `espnet2.train.dataset.ESPnetDataset`, which the return value is a tuple of sample id and a dict of tensor, 
 
 ```python
-batch = {"speech": tensor, "text": tensor}
+batch = ("sample_id", {"speech": tensor, "text": tensor})
 ```
 
 Therefore, the type is list of dict of tensor.
 
 ```python
 data = [
-    {"speech": tensor, "text": tensor},
-    {"speech": tensor, "text": tensor},
+    ("sample_id", {"speech": tensor, "text": tensor}),
+    ("sample_id2", {"speech": tensor, "text": tensor}),
     ...
 ]
 ```
 
-We provide 
+The return type of collate_fn is supposed to be a tuple of list and a dict of tensor and we provide common collate_fn. This function can support many cases, so you might not need to customize it.
 
 
 ```python
 from espnet2.train.collate_fn import CommonCollateFn
-
 ```
 
 
