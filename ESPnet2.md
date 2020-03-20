@@ -27,13 +27,6 @@ The developing status is still **under construction** yet, so please be very car
 - Support distributed data-parallel training (Not enough tested)
    - Single node multi GPU training with `DistributedDataParallel` is also supported.
 
-### TODO
-
-- Specaugment
-- Word LM
-- Batch decoding
-- Transducer
-
 ## Recipes using ESPnet2
 
 You can find the new recipes in `egs2`:
