@@ -61,7 +61,7 @@ python -m espnet2.bin.asr_train --optim_conf "{lr: 0.1, rho: 0.8}"
 python -m espnet2.bin.asr_train --resume true
 ```
 
-The state of training process is saved at the end of every epoch as `checkpoint.pt` and the training process can be resumed from the start of the next epoch. Checkpoint includes the following states. 
+The state of training process is saved at the end of every epoch as `checkpoint.pth` and the training process can be resumed from the start of the next epoch. Checkpoint includes the following states. 
 
 - Model states
 - Optimizer states
