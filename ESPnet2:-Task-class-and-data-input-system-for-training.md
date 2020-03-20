@@ -22,6 +22,14 @@ class NewTask(AbsTask):
         ...
 
     @classmethod
+    def build_collate_fn(cls, args: argparse.Namespace)
+        (...)
+
+    @classmethod
+    def build_preprocess_fn(cls, args, train):
+        (...)
+
+    @classmethod
     def required_data_names(cls, inference: bool = False):
         (...)
 
