@@ -113,12 +113,12 @@ class NewTask(AbsTask):
 
 ```bash
 # The following is expected argument
-python -m espnet2.bin.asr_train \
+python -m new_task \
     --train_data_path_and_name_and_type=filepath,input,sometype \
     --train_data_path_and_name_and_type=filepath,target,sometype \
     --train_data_path_and_name_and_type=filepath,auxially_feature,sometype
 # The following raises an error
-python -m espnet2.bin.asr_train \
+python -m new_task \
     --train_data_path_and_name_and_type=filepath,unknown,sometype
 ```
 
@@ -126,7 +126,7 @@ Actually the intention of this system is just assertion check, so it may be unne
 
 ```bash
 # Ignore assertion check for data names
-python -m espnet2.bin.asr_train \
+python -m new_task \
    --train_data_path_and_name_and_type=filepath,unknown_name,sometype \
    --allow_variable_data_keys true
 ```
