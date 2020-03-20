@@ -12,7 +12,9 @@ from espnet2.train.abs_espnet_model import AbsESPnetModel
 
 class NewModel(ESPnetModel):
     def forward(self, input, target):
-        ...
+        # loss: The loss of the task. Must be scalar value.
+        # stats: A dict object, used for logging and validation criterion
+        # weight: A scalar value which is used for normalization of loss and stats values among each mini-batches
         return loss, stats, weight
 
 class NewTask(AbsTask):
