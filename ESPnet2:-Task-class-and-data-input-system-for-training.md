@@ -205,9 +205,10 @@ We provide common collate_fn. This function can support many cases, so you might
     - The value of padding can be changed.
     ```python
     from espnet2.train.collate_fn import CommonCollateFn
-
-    # float_pad_value is used for float-tensor and int_pad_value is used for int-tensor
-    CommonCollateFn(float_pad_value=0.0, int_pad_value=-1)
+    @classmethod
+    def build_collate_fn(cls, args):
+        # float_pad_value is used for float-tensor and int_pad_value is used for int-tensor
+        CommonCollateFn(float_pad_value=0.0, int_pad_value=-1)
     ```
 - The a tensor to keep the length of each samples is also appended 
     ```python
@@ -218,5 +219,7 @@ We provide common collate_fn. This function can support many cases, so you might
     python -m new_task --train_data_path_and_name_and_type=filepath,foo,npy
     ```
     ```python
-    CommonCollateFn(not_sequence=["foo"])
+    @classmethod
+    def build_collate_fn(cls, args):
+        CommonCollateFn(not_sequence=["foo"])
     ```
