@@ -198,7 +198,7 @@ for ids, batch in data_loader:
     model(**batch)
 ```
 
-We provide common collate_fn. This function can support many cases, so you might not need to customize it: `CommonCollateFn`. This collate_fn is aware of variable sequence features for seq2seq task:
+We provide common collate_fn and this function can support many cases, so you might not need to customize it. This collate_fn is aware of variable sequence features for seq2seq task:
 
 - The first axis of the sequence tensor from dataset must be length axis: e.g. (Length, Dim), (Length, Dim, Dim2), or (Length, ...)
 - It's not necessary to be unified the lengths of each samples and they are stacked with zero-padding.
