@@ -208,7 +208,7 @@ We provide common collate_fn. This function can support many cases, so you might
     @classmethod
     def build_collate_fn(cls, args):
         # float_pad_value is used for float-tensor and int_pad_value is used for int-tensor
-        CommonCollateFn(float_pad_value=0.0, int_pad_value=-1)
+        return CommonCollateFn(float_pad_value=0.0, int_pad_value=-1)
     ```
 - The a tensor to keep the length of each samples is also appended 
     ```python
@@ -221,5 +221,5 @@ We provide common collate_fn. This function can support many cases, so you might
     ```python
     @classmethod
     def build_collate_fn(cls, args):
-        CommonCollateFn(not_sequence=["foo"])
+        return CommonCollateFn(not_sequence=["foo"])
     ```
