@@ -117,6 +117,7 @@ less exp/asr_train_<some-name>/train.log
 
 ```bash
 # Acc
+# (eog is Eye of GNOME Image Viewer)
 eog exp/asr_train_<some-name>/images/acc.img
 # Attention
 eog exp/asr_train_<some-name>/<sample-id>/<param-name>.img
