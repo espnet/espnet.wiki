@@ -191,11 +191,33 @@ data = [
 ]
 ```
 
-The return type of collate_fn is supposed to be a tuple of list and a dict of tensor and we provide common collate_fn. This function can support many cases, so you might not need to customize it.
-
+The return type of collate_fn is supposed to be a tuple of list and a dict of tensor, so the collcate_fn for `Task` must transform the data type to it. 
 
 ```python
-from espnet2.train.collate_fn import CommonCollateFn
+for ids, batch in data_loader:
+    model(**batch)
 ```
 
+We provide common collate_fn. This function can support many cases, so you might not need to customize it: `CommonCollateFn`. This collate_fn is aware of variable sequence features for seq2seq task:
 
+- The first axis of the sequence tensor from dataset must be length axis: e.g. (Length, Dim), (Length, Dim, Dim2), or (Length, ...)
+- It's not necessary to be unified the lengths of each samples and they are stacked with zero-padding.
+    - The value of padding can be changed.
+    ```python
+    from espnet2.train.collate_fn import CommonCollateFn
+
+    # float_pad_value is used for float-tensor and int_pad_value is used for int-tensor
+    CommonCollateFn(float_pad_value=0.0, int_pad_value=-1)
+    ```
+- The a tensor to keep the length of each samples is also appended 
+    ```python
+    batch = {"speech": ..., "speech_lengths": ..., "text": ..., "text_lengths": ...}
+    ```
+- If the feature is not sequence data, this behavior can be disable.
+    ```python
+    python -m new_task
+        --train_data_path_and_name_and_type=filepath,foo,npy
+    ```
+    ```python
+    CommonCollateFn(not_sequence=["foo"])
+    ```
