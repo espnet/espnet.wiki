@@ -71,4 +71,4 @@ will be converted to
 qsub -v PATH -cwd -S /bin/bash -j y -l arch=*64* -l gpu=2 -q g.q
 ```
  
-Thanks to this system, we can use unified options with difference job scheduling system.
+Thanks to this system, our shell script can switch any job scheduling system with unified options.
