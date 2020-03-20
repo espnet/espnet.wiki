@@ -22,6 +22,14 @@ class NewTask(AbsTask):
         ...
 
     @classmethod
+    def required_data_names(cls, inference: bool = False):
+        (...)
+
+    @classmethod
+    def optional_data_names(cls, inference: bool = False):
+        (...)
+
+    @classmethod
     def build_model(cls, args):
         return NewModel(...)
 
