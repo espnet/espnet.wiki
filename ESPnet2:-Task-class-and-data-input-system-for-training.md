@@ -191,7 +191,7 @@ data = [
 ]
 ```
 
-The return type of collate_fn is supposed to be a tuple of list and a dict of tensor, so the collcate_fn for `Task` must transform the data type to it. 
+The return type of collate_fn is supposed to be a tuple of list and a dict of tensor in espnet2, so the collcate_fn for `Task` must transform the data type to it. 
 
 ```python
 for ids, batch in data_loader:
