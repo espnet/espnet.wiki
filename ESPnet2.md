@@ -113,7 +113,7 @@ The usage of recipes is **almost same** as that of ESPnet1.
 less exp/asr_train_<some-name>/train.log
 ```
 
-### See images
+### Show images
 
 ```bash
 # Acc
