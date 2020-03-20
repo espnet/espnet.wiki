@@ -63,11 +63,11 @@ python -m espnet2.bin.asr_train --resume true
 
 The state of training process is saved at the end of every epoch as `checkpoint.pth` and the training process can be resumed from the start of the next epoch. Checkpoint includes the following states. 
 
-- Model states
+- Model state
 - Optimizer states
 - Scheduler states
-- Reporter states
-
+- Reporter state
+- apex.amp state
 
 ## Change logging interval
 The result in the middle state of the training will be shown by the specified number: 
