@@ -150,3 +150,51 @@ python -m new_task \
    --allow_variable_data_keys true
 ```
 
+
+## Customize `collcate_fn` for PyTorch data loader
+`Task` class has a method to customize `collcate_fn`:
+
+```python
+class NewTask(AbsTask):
+    @classmethod
+    def build_collate_fn(cls, args: argparse.Namespace):
+        ...
+```
+
+`collcate_fn` is an argument of `torch.utils.data.DataLoader` and it can modify the data which is received from data-loader. e.g.
+
+```python
+def collcate_fn(data):
+    # data is a list of the return value of Dataset class:
+    (...touch data)
+    return data
+
+from torch.utils.data import DataLoader
+data_loader = DataLoader(dataset, collcate_fn=collcate_fn)
+```
+
+The type of argument is determined by the input `dataset` class and our dataset is always `espnet2.train.dataset.ESPnetDataset`, which the return value is a dict of tensor, 
+
+```python
+batch = {"speech": tensor, "text": tensor}
+```
+
+Therefore, the type is list of dict of tensor.
+
+```python
+data = [
+    {"speech": tensor, "text": tensor},
+    {"speech": tensor, "text": tensor},
+    ...
+]
+```
+
+We provide 
+
+
+```python
+from espnet2.train.collate_fn import CommonCollateFn
+
+```
+
+
