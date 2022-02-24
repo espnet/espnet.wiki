@@ -6,7 +6,7 @@
 tensorboard --logdir path/to/log
 ```
 
-### how to tune the hyper-parameters when training failed
+### how to tune the hyper-parameters when training failed?
 - Check if there is any error in your log files. If so, fix it before modifying other configs.
 - `lr` and `warmup_steps` are very important hyper-parameters that always need to be tuned. You can try different combinations of these hyper-parameters and compare their performance.
 - Sometimes the (effective) batch size can be an issue. It should not be too small. You can modify `batch_bins` and `accum_grad` based on your observation.
